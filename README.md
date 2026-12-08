@@ -1,1 +1,1 @@
-"# DOTA-2-Midway-of-Madness-Companion" 
+# DOTA-2-Midway-of-Madness-Companion
