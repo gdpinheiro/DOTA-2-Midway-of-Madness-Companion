@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midway of Madness — Dota 2 Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mom: {
+              bg: '#090e1a',
+              surface: '#101727',
+              card: '#151e32',
+              cardHover: '#1b2640',
+              border: '#23304d',
+              accent: '#60a5fa',
+              accentSoft: '#3b82f6',
+              gold: '#e5b85c',
+              goldLight: '#f8d583',
+              danger: '#f87171',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090e1a;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 246, 0.12), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 90% 100%, rgba(229, 184, 92, 0.06), transparent 60%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .crafted-card {
+      border-color: rgba(229, 184, 92, 0.5) !important;
+      background: linear-gradient(145deg, rgba(26, 35, 56, 0.92), rgba(16, 23, 39, 0.96));
+    }
+
+    .hero-card:hover .hero-portrait {
+      transform: scale(1.06);
+    }
+
+    .img-zoom-card img {
+      transition: transform 0.25s ease;
+    }
+    .img-zoom-card:hover img {
+      transform: scale(1.015);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23304d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4f7a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mom-accent/30 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-mom-bg/85 backdrop-blur-md border-b border-mom-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Dota 2 Logo Icon -->
+        <div class="w-8 h-8 rounded-lg bg-mom-card border border-mom-border flex items-center justify-center p-1.5">
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Dota 2">
+            <rect x="4" y="4" width="92" height="92" rx="14" fill="#c22a22"/>
+            <path d="M22 22 L78 78 L66 84 L16 34 Z" fill="#090e1a"/>
+            <path d="M62 20 L80 20 L80 38 Z" fill="#090e1a"/>
+            <path d="M20 62 L38 80 L20 80 Z" fill="#090e1a"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white">Midway of Madness</span>
+          <span class="hidden sm:inline-block ml-2 text-xs text-slate-400 font-medium">Dota 2 Companion</span>
+        </div>
+      </div>
+
+      <!-- Primary Section Switcher -->
+      <div class="flex items-center bg-mom-surface border border-mom-border rounded-xl p-1 gap-1" role="tablist">
+        <button data-tab="heroes" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved text-xs"></i>
+          <span>Heroes</span>
+        </button>
+        <button data-tab="items" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-gem text-xs"></i>
+          <span>Items</span>
+        </button>
+        <button data-tab="stages" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group text-xs"></i>
+          <span>Stages</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== HEROES PAGE ==================== -->
+    <section id="page-heroes" class="page-section space-y-8">
+
+      <!-- Ranks & Expected Win Rate Overview -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Hero Ranks &amp; Win Rates</h1>
+            <p class="text-xs sm:text-sm text-slate-400">Overall rankings, top 5% performance, and expected win rates. Click any chart to expand.</p>
+          </div>
+          <div class="flex items-center bg-mom-surface border border-mom-border rounded-xl p-1 gap-1 self-start sm:self-auto">
+            <button data-rank-view="0" class="rank-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Hero Ranks</button>
+            <button data-rank-view="1" class="rank-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Best 5%</button>
+            <button data-rank-view="2" class="rank-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Expected Win Rate</button>
+            <button data-rank-view="all" class="rank-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all">All 3</button>
+          </div>
+        </div>
+
+        <div id="rank-charts-container" class="grid grid-cols-3 gap-2 sm:gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Hero Cheat Sheets Selector (Always 2 rows of 10) -->
+      <div class="space-y-4 pt-2 border-t border-mom-border/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Hero Cheat Sheets</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Select a hero to display their 3-page cheat sheet below.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input type="text" id="hero-search-input" placeholder="Filter heroes..."
+                   class="w-full pl-8 pr-3 py-2 bg-mom-surface border border-mom-border rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-mom-accent transition-colors" />
+          </div>
+        </div>
+
+        <!-- 2-row fixed 10-column grid even on smaller screens -->
+        <div class="overflow-x-auto pb-1">
+          <div id="heroes-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2.5 min-w-[640px]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Inline Hero Cheat Sheet Viewer (Horizontal / Vertical, always all 3) -->
+        <div id="hero-sheet-section" class="bg-mom-surface border border-mom-border rounded-2xl overflow-hidden mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-mom-border bg-mom-bg/60">
+            <div class="flex items-center gap-3">
+              <img id="hero-inline-portrait" src="" alt="" class="w-14 h-8 rounded object-cover border border-mom-border bg-mom-card" />
+              <div>
+                <h3 id="hero-inline-name" class="text-base sm:text-lg font-bold text-white leading-tight">Axe</h3>
+                <p class="text-[11px] text-slate-400">Midway of Madness Cheat Sheet</p>
+              </div>
+            </div>
+
+            <div class="flex items-center bg-mom-surface border border-mom-border rounded-lg p-0.5 gap-0.5 text-xs">
+              <button data-layout="horizontal" class="sheet-layout-btn px-3 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-table-columns text-[11px]"></i>
+                <span>Horizontal</span>
+              </button>
+              <button data-layout="vertical" class="sheet-layout-btn px-3 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-bars text-[11px]"></i>
+                <span>Vertical</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="hero-inline-body" class="p-3 sm:p-4 grid grid-cols-3 gap-2 sm:gap-4 bg-mom-bg/30">
+            <!-- Stable 3-card slots updated in place to prevent flickering -->
+            <div data-slot="0" class="sheet-slot img-zoom-card bg-mom-surface border border-mom-border rounded-xl overflow-hidden cursor-pointer">
+              <div class="px-2.5 sm:px-3.5 py-2 border-b border-mom-border/70 flex items-center justify-between gap-1">
+                <span class="sheet-slot-title text-[11px] sm:text-xs font-medium text-slate-300 truncate"></span>
+                <span class="hidden sm:flex text-[11px] text-mom-accent items-center gap-1 shrink-0"><i class="fa-solid fa-expand text-[10px]"></i> Zoom</span>
+              </div>
+              <div class="aspect-[16/9] w-full bg-mom-bg">
+                <img class="sheet-slot-img w-full h-full object-contain block" src="" alt="" />
+              </div>
+            </div>
+
+            <div data-slot="1" class="sheet-slot img-zoom-card bg-mom-surface border border-mom-border rounded-xl overflow-hidden cursor-pointer">
+              <div class="px-2.5 sm:px-3.5 py-2 border-b border-mom-border/70 flex items-center justify-between gap-1">
+                <span class="sheet-slot-title text-[11px] sm:text-xs font-medium text-slate-300 truncate"></span>
+                <span class="hidden sm:flex text-[11px] text-mom-accent items-center gap-1 shrink-0"><i class="fa-solid fa-expand text-[10px]"></i> Zoom</span>
+              </div>
+              <div class="aspect-[16/9] w-full bg-mom-bg">
+                <img class="sheet-slot-img w-full h-full object-contain block" src="" alt="" />
+              </div>
+            </div>
+
+            <div data-slot="2" class="sheet-slot img-zoom-card bg-mom-surface border border-mom-border rounded-xl overflow-hidden cursor-pointer">
+              <div class="px-2.5 sm:px-3.5 py-2 border-b border-mom-border/70 flex items-center justify-between gap-1">
+                <span class="sheet-slot-title text-[11px] sm:text-xs font-medium text-slate-300 truncate"></span>
+                <span class="hidden sm:flex text-[11px] text-mom-accent items-center gap-1 shrink-0"><i class="fa-solid fa-expand text-[10px]"></i> Zoom</span>
+              </div>
+              <div class="aspect-[16/9] w-full bg-mom-bg">
+                <img class="sheet-slot-img w-full h-full object-contain block" src="" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ITEMS PAGE ==================== -->
+    <section id="page-items" class="page-section hidden space-y-8">
+
+      <!-- Antique Reference Chart (Starts partially hidden, expands on click) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Antique Items Reference</h1>
+            <p class="text-xs sm:text-sm text-slate-400">Hero compatibility &amp; recipe matrix. Click the preview to expand.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggle-ref-btn" type="button"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-mom-surface hover:bg-mom-cardHover border border-mom-border text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
+              <i id="toggle-ref-icon" class="fa-solid fa-chevron-down text-[10px]"></i>
+              <span id="toggle-ref-label">Expand</span>
+            </button>
+            <button type="button" onclick="openLightbox([{src:'Items/01_Antique.png', title:'Antique Items Chart'}], 0)"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-mom-surface hover:bg-mom-cardHover border border-mom-border text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-expand text-xs"></i> Fullscreen
+            </button>
+          </div>
+        </div>
+
+        <div id="antique-ref-wrapper"
+             class="relative bg-mom-surface border border-mom-border rounded-2xl overflow-hidden cursor-pointer max-h-48 sm:max-h-60 transition-all duration-300">
+          <img src="Items/01_Antique.png"
+               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='Items/01_Antique.jpg';}"
+               alt="Midway of Madness Antique Items Chart"
+               class="w-full h-auto block" />
+          <div id="antique-ref-overlay"
+               class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-mom-bg via-mom-bg/80 to-transparent flex items-end justify-center pb-4">
+            <span class="px-3.5 py-1.5 rounded-full bg-mom-card/95 border border-mom-border text-xs font-medium text-slate-200 shadow-lg flex items-center gap-2">
+              <i class="fa-solid fa-chevron-down text-mom-accent text-[10px]"></i>
+              Click to expand full reference chart
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antique Tracker (Transposed from Dota-2-Antique.html) -->
+      <div class="space-y-5 pt-4 border-t border-mom-border/60">
+        <!-- Tracker Header & Progress -->
+        <div class="bg-mom-surface border border-mom-border rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Antique Items Tracker</h2>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-mom-gold/15 text-mom-gold border border-mom-gold/30">Auto-saved</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Track crafted relics, search components, or click any
+                <span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300 font-mono text-xs">?</span>
+                to fill in discovered recipes.
+              </p>
+            </div>
+
+            <!-- Progress Box -->
+            <div class="bg-mom-bg/80 border border-mom-border rounded-xl p-3.5 lg:min-w-[260px] space-y-2">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-medium text-slate-400">Relics Crafted</span>
+                <div>
+                  <span id="progress-count" class="text-lg font-bold text-mom-goldLight">0 / 31</span>
+                  <span id="progress-percent" class="text-xs text-slate-400 ml-1">(0%)</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-600 to-mom-goldLight transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span id="unknown-count-label">0 incomplete recipes</span>
+                <a href="https://www.reddit.com/r/DotA2/comments/1yble78/midway_of_madness_antique_items_megathread/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="text-mom-accent hover:underline flex items-center gap-1">
+                  <i class="fa-brands fa-reddit-alien"></i> Megathread
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="pt-4 border-t border-mom-border/70 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+            <!-- Search -->
+            <div class="relative flex-1 max-w-md">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+              <input type="text" id="search-input" placeholder="Search item, component, or note..."
+                     class="w-full pl-9 pr-8 py-2 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-mom-accent transition-colors" />
+              <button id="clear-search-btn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter items">
+              <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-mom-accent/20 border-mom-accent text-blue-200">
+                All <span id="badge-all" class="opacity-75">(31)</span>
+              </button>
+              <button data-filter="uncrafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">
+                Uncrafted <span id="badge-uncrafted" class="opacity-70">(31)</span>
+              </button>
+              <button data-filter="crafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">
+                Crafted <span id="badge-crafted" class="opacity-70">(0)</span>
+              </button>
+              <button data-filter="incomplete" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-purple-400/60 transition-all">
+                Incomplete <span id="badge-incomplete" class="opacity-70">(0)</span>
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="toggle-icons-btn" type="button" aria-pressed="true"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
+                <i id="toggle-icons-icon" class="fa-solid fa-image text-mom-accent"></i>
+                <span id="toggle-icons-label">Icons: On</span>
+              </button>
+              <button id="open-gallery-modal-btn" type="button"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-border-all text-mom-gold"></i>
+                <span>Gallery</span>
+              </button>
+              <button id="open-add-modal-btn" type="button"
+                      class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-mom-accentSoft hover:bg-blue-500 text-white transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Recipe</span>
+              </button>
+              <button id="open-reset-modal-btn" type="button"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-red-950/50 text-slate-300 hover:text-red-300 border border-mom-border hover:border-red-800/70 transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist Grid -->
+        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-mom-surface border border-mom-border rounded-2xl p-10 text-center">
+          <p class="text-sm font-semibold text-slate-200 mb-1">No Antique Relics Found</p>
+          <p class="text-xs text-slate-400 mb-4">No items matched your current search or filter.</p>
+          <button id="reset-filters-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-mom-accent/20 border border-mom-accent/50 text-blue-200 hover:bg-mom-accent/30">
+            Clear Filters &amp; Search
+          </button>
+        </div>
+
+        <!-- Tracker Footer Utilities -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+          <span>Progress is stored locally in your browser.</span>
+          <div class="flex items-center gap-4">
+            <button id="export-json-btn" class="hover:text-mom-accent transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-copy"></i> Copy Recipe List
+            </button>
+            <button id="restore-defaults-btn" class="hover:text-red-400 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-database"></i> Restore Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGES PAGE ==================== -->
+    <section id="page-stages" class="page-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Stages &amp; Bosses</h1>
+          <p class="text-xs sm:text-sm text-slate-400">All rounds grouped by stage. Click any card to open full-screen view with keyboard navigation.</p>
+        </div>
+        <div class="flex flex-wrap items-center bg-mom-surface border border-mom-border rounded-xl p-1 gap-1 self-start sm:self-auto">
+          <button data-stage-filter="all" class="stage-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">All Stages</button>
+          <button data-stage-filter="1" class="stage-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Stage 1</button>
+          <button data-stage-filter="2" class="stage-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Stage 2</button>
+          <button data-stage-filter="3" class="stage-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Stage 3</button>
+          <button data-stage-filter="boss" class="stage-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">Bosses Only</button>
+        </div>
+      </div>
+
+      <div id="stages-container" class="space-y-8">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top-btn" type="button" title="Back to top" aria-label="Back to top"
+          class="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-mom-card/95 hover:bg-mom-accentSoft border border-mom-border hover:border-mom-accent text-slate-200 hover:text-white shadow-xl backdrop-blur-sm flex items-center justify-center transition-all duration-200 opacity-0 translate-y-3 pointer-events-none">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- ==================== FULLSCREEN IMAGE LIGHTBOX (Side Arrows + Thumbnails) ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex-col bg-black/95 backdrop-blur-sm select-none">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3 z-20">
+      <div class="flex items-center gap-3">
+        <span id="lightbox-counter" class="text-xs sm:text-sm font-medium text-slate-300"></span>
+        <span id="lightbox-title" class="text-xs sm:text-sm font-semibold text-white"></span>
+      </div>
+      <button id="lightbox-close" title="Close (Esc)" class="w-9 h-9 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+
+    <!-- Main Stage with Left/Right Click Zones -->
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden px-12 sm:px-20 pb-2">
+      <!-- Left Click Zone & Arrow -->
+      <button id="lightbox-prev" type="button" title="Previous (Left Arrow)"
+              class="absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10 flex items-center justify-start pl-3 sm:pl-6 text-white/60 hover:text-white group transition-colors focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-white/5 group-hover:bg-white/15 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-arrow-left text-base"></i>
+        </span>
+      </button>
+
+      <!-- Image Container -->
+      <div id="lightbox-backdrop" class="w-full h-full flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[78vh] object-contain rounded-lg shadow-2xl" />
+      </div>
+
+      <!-- Right Click Zone & Arrow -->
+      <button id="lightbox-next" type="button" title="Next (Right Arrow)"
+              class="absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10 flex items-center justify-end pr-3 sm:pr-6 text-white/60 hover:text-white group transition-colors focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-white/5 group-hover:bg-white/15 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-arrow-right text-base"></i>
+        </span>
+      </button>
+    </div>
+
+    <!-- Bottom Thumbnail Strip -->
+    <div id="lightbox-thumbs" class="px-4 py-3 border-t border-white/10 bg-black/60 flex items-center justify-center gap-2 overflow-x-auto">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ==================== TRACKER MODALS & TOAST ==================== -->
+  <div id="toast" class="fixed bottom-16 right-5 z-[70] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-mom-card border border-mom-accent/50 text-slate-100 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs sm:text-sm">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-mom-accent"></i>
+    <span id="toast-msg">Saved!</span>
+  </div>
+
+  <!-- Add Custom Recipe Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-mom-surface border border-mom-border rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-mom-border">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-hammer text-mom-gold"></i> Add Discovered Recipe
+        </h2>
+        <button id="close-add-modal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="add-recipe-form" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Result Item Name <span class="text-red-400">*</span></label>
+          <input type="text" id="new-item-name" required placeholder="e.g., Ex Machina"
+                 class="w-full px-3.5 py-2 bg-mom-bg border border-mom-border rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Components (separated by <span class="text-mom-gold font-mono">+</span>)</label>
+          <input type="text" id="new-item-components" placeholder="e.g., Refresher Orb + ? + Recipe"
+                 class="w-full px-3.5 py-2 bg-mom-bg border border-mom-border rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
+          <p class="text-xs text-slate-400 mt-1">Use <code class="text-purple-300 bg-purple-500/20 px-1 rounded">?</code> for unknown ingredients.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Note (Optional)</label>
+          <input type="text" id="new-item-note" placeholder="Effect or drop note"
+                 class="w-full px-3.5 py-2 bg-mom-bg border border-mom-border rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-mom-border">
+          <button type="button" id="cancel-add-modal" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 bg-mom-bg border border-mom-border">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-mom-accentSoft hover:bg-blue-500 text-white">Add to Checklist</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Progress Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-mom-surface border border-red-800/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-base font-bold text-slate-100 mb-2">Reset Checklist Progress?</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-5">This unchecks all crafted items back to 0. Your filled-in recipes and custom items remain safe.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancel-reset-modal" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-mom-bg border border-mom-border text-slate-300">Cancel</button>
+        <button id="confirm-reset-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-700 hover:bg-red-600 text-white">Uncheck All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restore Defaults Modal -->
+  <div id="restore-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-mom-surface border border-amber-700/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-base font-bold text-slate-100 mb-2">Restore Default List?</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-5">Resets all 31 original recipes, clears edits and custom recipes, and resets completion status.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancel-restore-modal" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-mom-bg border border-mom-border text-slate-300">Cancel</button>
+        <button id="confirm-restore-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-700 hover:bg-amber-600 text-white">Restore Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icon Gallery Modal -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-mom-surface border border-mom-border rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-mom-border bg-mom-bg/70">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-mom-gold"></i> Dota 2 Item Icon Gallery
+        </h2>
+        <button id="close-gallery-modal" type="button" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="px-5 py-3 border-b border-mom-border/70">
+        <input type="text" id="gallery-search-input" placeholder="Filter gallery by item name..."
+               class="w-full px-3.5 py-1.5 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
+      </div>
+      <div id="gallery-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATIC DATA: HEROES, RANK CHARTS, STAGES
+    // =========================================================================
+    const STEAM_CDN_HOSTS = [
+      'https://cdn.cloudflare.steamstatic.com',
+      'https://cdn.akamai.steamstatic.com'
+    ];
+    const STEAM_LEGACY_ITEM_CDN = `${STEAM_CDN_HOSTS[0]}/apps/dota2/images/items`;
+    const LIQUIPEDIA_FILE_CDN = 'https://liquipedia.net/commons/Special:Redirect/file';
+    const OPENDOTA_ITEMS_API = 'https://api.opendota.com/api/constants/items';
+    const OPENDOTA_HEROES_API = 'https://api.opendota.com/api/constants/heroes';
+    const OPENDOTA_CACHE_KEY = 'dota2_opendota_items_cache_v1';
+    const OPENDOTA_HEROES_CACHE_KEY = 'dota2_opendota_heroes_cache_v1';
+    const OPENDOTA_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+    const RANK_CHARTS = [
+      { title: 'Hero Ranks (Overall)', src: 'Heroes/78_HeroRanks.png' },
+      { title: 'Hero Ranks (Best 5%)', src: 'Heroes/79_HeroRanksBest5%25.png' },
+      { title: 'Expected Win Rate', src: 'Heroes/80_ExpectedWinRate.png' }
+    ];
+
+    const HEROES = [
+      { name: 'Axe', slug: 'axe', files: ['02_CheatSheet_Axe-1.png', '03_CheatSheet_Axe-2.png', '04_CheatSheet_Axe-3.png'] },
+      { name: 'Crystal Maiden', slug: 'crystal_maiden', files: ['05_CheatSheet_CrystalMaiden-1.png', '06_CheatSheet_CrystalMaiden-2.png', '07_CheatSheet_CrystalMaiden-3.png'] },
+      { name: 'Dark Seer', slug: 'dark_seer', files: ['08_CheatSheet_DarkSeer-1.png', '09_CheatSheet_DarkSeer-2.png', '10_CheatSheet_DarkSeer-3.png'] },
+      { name: 'Gyrocopter', slug: 'gyrocopter', files: ['11_CheatSheet_Gyro-1.png', '12_CheatSheet_Gyro-2.png', '13_CheatSheet_Gyro-3.png'] },
+      { name: 'Hoodwink', slug: 'hoodwink', files: ['14_CheatSheet_Hoodwink-1.png', '15_CheatSheet_Hoodwink-2.png', '16_CheatSheet_Hoodwink-3.png'] },
+      { name: 'Kez', slug: 'kez', files: ['17_CheatSheet_Kez-1.png', '18_CheatSheet_Kez-2.png', '19_CheatSheet_Kez-3.png'] },
+      { name: 'Kunkka', slug: 'kunkka', files: ['20_CheatSheet_Kunkka-1.png', '21_CheatSheet_Kunkka-2.png', '22_CheatSheet_Kunkka-3.png'] },
+      { name: 'Largo', slug: 'largo', files: ['23_CheatSheet_Largo-1.png', '24_CheatSheet_Largo-2.png', '25_CheatSheet_Largo-3.png'] },
+      { name: 'Legion Commander', slug: 'legion_commander', files: ['26_CheatSheet_LegionCommander-1.png', '27_CheatSheet_LegionCommander-2.png', '28_CheatSheet_LegionCommander-3.png'] },
+      { name: 'Lina', slug: 'lina', files: ['29_CheatSheet_Lina-1.png', '30_CheatSheet_Lina-2.png', '31_CheatSheet_Lina-3.png'] },
+      { name: 'Marci', slug: 'marci', files: ['32_CheatSheet_Marci-1.png', '33_CheatSheet_Marci-2.png', '34_CheatSheet_Marci-3.png'] },
+      { name: 'Mirana', slug: 'mirana', files: ['35_CheatSheet_Mirana-1.png', '36_CheatSheet_Mirana-2.png', '37_CheatSheet_Mirana-3.png'] },
+      { name: 'Muerta', slug: 'muerta', files: ['38_CheatSheet_Muerta-1.png', '39_CheatSheet_Muerta-2.png', '40_CheatSheet_Muerta-3.png'] },
+      { name: 'Snapfire', slug: 'snapfire', files: ['41_CheatSheet_Snapfire-1.png', '42_CheatSheet_Snapfire-2.png', '43_CheatSheet_Snapfire-3.png'] },
+      { name: 'Sniper', slug: 'sniper', files: ['44_CheatSheet_Sniper-1.png', '45_CheatSheet_Sniper-2.png', '46_CheatSheet_Sniper-3.png'] },
+      { name: 'Techies', slug: 'techies', files: ['47_CheatSheet_Techies-1.png', '48_CheatSheet_Techies-2.png', '49_CheatSheet_Techies-3.png'] },
+      { name: 'Timbersaw', slug: 'shredder', files: ['50_CheatSheet_Timbersaw-1.png', '51_CheatSheet_Timbersaw-2.png', '52_CheatSheet_Timbersaw-3.png'] },
+      { name: 'Troll Warlord', slug: 'troll_warlord', files: ['53_CheatSheet_TrollWarlord-1.png', '54_CheatSheet_TrollWarlord-2.png', '55_CheatSheet_TrollWarlord-3.png'] },
+      { name: 'Venomancer', slug: 'venomancer', files: ['56_CheatSheet_Venomancer-1.png', '57_CheatSheet_Venomancer-2.png', '58_CheatSheet_Venomancer-3.png'] },
+      { name: 'Void Spirit', slug: 'void_spirit', files: ['59_CheatSheet_VoidSpirit-1.png', '60_CheatSheet_VoidSpirit-2.png', '61_CheatSheet_VoidSpirit-3.png'] }
+    ];
+
+    const SHEET_LABELS = [
+      '1. Round Stats',
+      '2. Shop & NPCs',
+      '3. Souvenirs & Augments'
+    ];
+
+    const STAGES = [
+      {
+        stage: '1',
+        title: 'Stage 1',
+        rounds: [
+          { label: 'Round 1-1', boss: false, src: 'Stages/62_Stage_1-1.png' },
+          { label: 'Round 1-2', boss: false, src: 'Stages/63_Stage_1-2.png' },
+          { label: 'Round 1-3', boss: false, src: 'Stages/64_Stage_1-3.png' },
+          { label: 'Boss 1-4 — Lifestealer', boss: true, src: 'Stages/65_Stage_1-4_Lifestealer.png' },
+          { label: 'Boss 1-4 — Pugna', boss: true, src: 'Stages/66_Stage_1-4_Pugna.png' },
+          { label: 'Boss 1-4 — Tidehunter', boss: true, src: 'Stages/67_Stage_1-4_Tidehunter.png' }
+        ]
+      },
+      {
+        stage: '2',
+        title: 'Stage 2',
+        rounds: [
+          { label: 'Round 2-1', boss: false, src: 'Stages/68_Stage_2-1.png' },
+          { label: 'Round 2-2', boss: false, src: 'Stages/69_Stage_2-2.png' },
+          { label: 'Round 2-3', boss: false, src: 'Stages/70_Stage_2-3.png' },
+          { label: 'Boss 2-4 — Lich', boss: true, src: 'Stages/71_Stage_2-4_Lich.png' },
+          { label: 'Boss 2-4 — Morphling', boss: true, src: 'Stages/72_Stage_2-4_Morphling.png' },
+          { label: 'Boss 2-4 — Sven', boss: true, src: 'Stages/73_Stage_2-4_Sven.png' }
+        ]
+      },
+      {
+        stage: '3',
+        title: 'Stage 3',
+        rounds: [
+          { label: 'Round 3-1', boss: false, src: 'Stages/74_Stage_3-1.png' },
+          { label: 'Round 3-2', boss: false, src: 'Stages/75_Stage_3-2.png' },
+          { label: 'Round 3-3', boss: false, src: 'Stages/76_Stage_3-3.png' },
+          { label: '3-4 — Grand Finale', boss: true, src: 'Stages/77_Stage_3-4_Grand Finale.png' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. NAVIGATION, BACK-TO-TOP & LIGHTBOX
+    // =========================================================================
+    let activeTab = 'heroes';
+    let activeRankView = 'all';
+    let activeStageFilter = 'all';
+    let currentHeroIdx = 0;
+    let currentSheetLayout = 'horizontal';
+    let refExpanded = false;
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`page-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-mom-card', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('hover:text-slate-200', !isActive);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Back to Top floating button
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 250;
+      backToTopBtn.classList.toggle('opacity-0', !show);
+      backToTopBtn.classList.toggle('translate-y-3', !show);
+      backToTopBtn.classList.toggle('pointer-events-none', !show);
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Expandable Antique Reference Chart
+    function syncRefExpand() {
+      const wrapper = document.getElementById('antique-ref-wrapper');
+      const overlay = document.getElementById('antique-ref-overlay');
+      const label = document.getElementById('toggle-ref-label');
+      const icon = document.getElementById('toggle-ref-icon');
+      if (refExpanded) {
+        wrapper.classList.remove('max-h-48', 'sm:max-h-60');
+        overlay.classList.add('hidden');
+        label.textContent = 'Collapse';
+        icon.className = 'fa-solid fa-chevron-up text-[10px]';
+      } else {
+        wrapper.classList.add('max-h-48', 'sm:max-h-60');
+        overlay.classList.remove('hidden');
+        label.textContent = 'Expand';
+        icon.className = 'fa-solid fa-chevron-down text-[10px]';
+      }
+    }
+
+    document.getElementById('antique-ref-wrapper').addEventListener('click', () => {
+      if (!refExpanded) {
+        refExpanded = true;
+        syncRefExpand();
+      } else {
+        openLightbox([{ src: 'Items/01_Antique.png', title: 'Antique Items Chart' }], 0);
+      }
+    });
+
+    document.getElementById('toggle-ref-btn').addEventListener('click', () => {
+      refExpanded = !refExpanded;
+      syncRefExpand();
+    });
+
+    // Lightbox with Side Click Navigation + Thumbnail Strip
+    function openLightbox(items, index = 0) {
+      lightboxItems = items;
+      lightboxIndex = index;
+      updateLightbox();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateLightbox() {
+      const item = lightboxItems[lightboxIndex];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.title || '';
+      document.getElementById('lightbox-title').textContent = item.title || '';
+      document.getElementById('lightbox-counter').textContent = lightboxItems.length > 1
+        ? `${lightboxIndex + 1} / ${lightboxItems.length}`
+        : '';
+
+      const multi = lightboxItems.length > 1;
+      document.getElementById('lightbox-prev').classList.toggle('hidden', !multi);
+      document.getElementById('lightbox-next').classList.toggle('hidden', !multi);
+
+      const thumbsEl = document.getElementById('lightbox-thumbs');
+      thumbsEl.classList.toggle('hidden', !multi);
+      if (multi) {
+        thumbsEl.innerHTML = lightboxItems.map((it, i) => `
+          <button type="button" onclick="jumpLightbox(${i})"
+                  class="shrink-0 w-16 h-11 rounded overflow-hidden border-2 transition-all ${i === lightboxIndex ? 'border-red-500 opacity-100 scale-105' : 'border-white/15 opacity-55 hover:opacity-90'}">
+            <img src="${it.src}" alt="" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      }
+    }
+
+    window.jumpLightbox = function(idx) {
+      lightboxIndex = idx;
+      updateLightbox();
+    };
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-backdrop').addEventListener('click', e => {
+      if (e.target.id === 'lightbox-backdrop') closeLightbox();
+    });
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      updateLightbox();
+    });
+
+    // =========================================================================
+    // 3. HEROES PAGE & INLINE CHEAT SHEET (FLICKER-FREE)
+    // =========================================================================
+    const openDotaHeroIndex = Object.create(null);
+
+    function getHeroPortraitUrls(hero) {
+      const urls = [];
+      const od = openDotaHeroIndex[hero.slug];
+      if (od) urls.push(...od);
+      STEAM_CDN_HOSTS.forEach(host => {
+        urls.push(`${host}/apps/dota2/images/dota_react/heroes/${hero.slug}.png`);
+      });
+      const wikiName = hero.name.replace(/ /g, '_');
+      urls.push(`${LIQUIPEDIA_FILE_CDN}/${encodeURIComponent(wikiName + '_icon.png')}`);
+      return dedupeUrls(urls);
+    }
+
+    function heroFallbackSvg(name) {
+      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="144" viewBox="0 0 256 144"><rect width="256" height="144" fill="#151e32"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#60a5fa" font-family="Inter,sans-serif" font-size="44" font-weight="700">${initials}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    window.handlePortraitError = function(img) {
+      const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+      const next = Number(img.dataset.idx || '0') + 1;
+      if (next < list.length) {
+        img.dataset.idx = String(next);
+        img.src = list[next];
+      } else {
+        img.onerror = null;
+        img.src = heroFallbackSvg(img.alt || 'H');
+      }
+    };
+
+    function renderRankCharts() {
+      const container = document.getElementById('rank-charts-container');
+      document.querySelectorAll('.rank-tab').forEach(btn => {
+        const active = btn.dataset.rankView === activeRankView;
+        btn.classList.toggle('bg-mom-card', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      const toShow = activeRankView === 'all'
+        ? RANK_CHARTS.map((c, i) => ({ ...c, idx: i }))
+        : [{ ...RANK_CHARTS[Number(activeRankView)], idx: Number(activeRankView) }];
+
+      container.className = activeRankView === 'all'
+        ? 'grid grid-cols-3 gap-2 sm:gap-4'
+        : 'grid grid-cols-1 gap-4';
+
+      container.innerHTML = toShow.map(chart => `
+        <div class="img-zoom-card bg-mom-surface border border-mom-border rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer"
+             onclick="openLightbox(RANK_CHARTS, ${chart.idx})">
+          <div class="px-2.5 sm:px-4 py-2 border-b border-mom-border/70 flex items-center justify-between gap-1">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-200 truncate">${chart.title}</span>
+            <span class="hidden sm:flex text-[11px] text-slate-400 items-center gap-1 shrink-0"><i class="fa-solid fa-expand text-[10px]"></i> Zoom</span>
+          </div>
+          <img src="${chart.src}" alt="${chart.title}" class="w-full h-auto block" loading="lazy" />
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.rank-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRankView = btn.dataset.rankView;
+        renderRankCharts();
+      });
+    });
+
+    function renderHeroesGrid() {
+      const q = (document.getElementById('hero-search-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('heroes-grid');
+      const filtered = HEROES.map((h, idx) => ({ ...h, idx })).filter(h => !q || h.name.toLowerCase().includes(q));
+
+      grid.innerHTML = filtered.map(h => {
+        const urls = getHeroPortraitUrls(h);
+        return `
+          <button type="button" data-hero-idx="${h.idx}" onclick="selectHero(${h.idx})"
+                  class="hero-card group text-left rounded-lg overflow-hidden transition-colors border bg-mom-surface hover:bg-mom-cardHover border-mom-border hover:border-mom-accent/60">
+            <div class="aspect-[16/9] w-full overflow-hidden bg-mom-bg relative">
+              <img src="${urls[0]}"
+                   data-fallbacks="${urls.join('|')}"
+                   data-idx="0"
+                   onerror="handlePortraitError(this)"
+                   alt="${h.name}"
+                   loading="lazy"
+                   class="hero-portrait w-full h-full object-cover transition-transform duration-300" />
+            </div>
+            <div class="px-1.5 py-1.5 text-center">
+              <span class="hero-card-label block text-[10px] sm:text-[11px] font-semibold truncate text-slate-200 group-hover:text-white">${h.name}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      updateHeroSelectionStyles();
+    }
+
+    function updateHeroSelectionStyles() {
+      document.querySelectorAll('.hero-card').forEach(btn => {
+        const isSelected = Number(btn.dataset.heroIdx) === currentHeroIdx;
+        btn.classList.toggle('bg-mom-card', isSelected);
+        btn.classList.toggle('border-mom-accent', isSelected);
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-mom-accent/40', isSelected);
+        btn.classList.toggle('bg-mom-surface', !isSelected);
+        btn.classList.toggle('border-mom-border', !isSelected);
+        const label = btn.querySelector('.hero-card-label');
+        if (label) {
+          label.classList.toggle('text-mom-accent', isSelected);
+          label.classList.toggle('text-slate-200', !isSelected);
+        }
+      });
+    }
+
+    document.getElementById('hero-search-input').addEventListener('input', renderHeroesGrid);
+
+    window.selectHero = function(idx) {
+      if (idx === currentHeroIdx) return;
+      currentHeroIdx = idx;
+      updateHeroSelectionStyles();
+      renderInlineHeroSheet();
+    };
+
+    function renderInlineHeroSheet() {
+      const hero = HEROES[currentHeroIdx];
+      const urls = getHeroPortraitUrls(hero);
+      const portrait = document.getElementById('hero-inline-portrait');
+      if (portrait.src !== urls[0]) {
+        portrait.src = urls[0];
+        portrait.alt = hero.name;
+        portrait.dataset.fallbacks = urls.join('|');
+        portrait.dataset.idx = '0';
+        portrait.onerror = function() { handlePortraitError(this); };
+      }
+
+      document.getElementById('hero-inline-name').textContent = hero.name;
+
+      document.querySelectorAll('.sheet-layout-btn').forEach(btn => {
+        const active = btn.dataset.layout === currentSheetLayout;
+        btn.classList.toggle('bg-mom-card', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      const body = document.getElementById('hero-inline-body');
+      const isHorizontal = currentSheetLayout === 'horizontal';
+      body.classList.toggle('grid-cols-3', isHorizontal);
+      body.classList.toggle('grid-cols-1', !isHorizontal);
+
+      const sheetItems = hero.files.map((f, i) => ({
+        src: `Heroes/Cheat Sheet/${f}`,
+        title: `${hero.name} — ${SHEET_LABELS[i]}`
+      }));
+
+      document.querySelectorAll('.sheet-slot').forEach((slot, i) => {
+        slot.querySelector('.sheet-slot-title').textContent = `${hero.name} — ${SHEET_LABELS[i]}`;
+        const img = slot.querySelector('.sheet-slot-img');
+        const nextSrc = sheetItems[i].src;
+        if (img.getAttribute('src') !== nextSrc) {
+          img.setAttribute('src', nextSrc);
+          img.setAttribute('alt', sheetItems[i].title);
+        }
+        slot.onclick = () => openLightbox(sheetItems, i);
+      });
+    }
+
+    document.querySelectorAll('.sheet-layout-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSheetLayout = btn.dataset.layout;
+        renderInlineHeroSheet();
+      });
+    });
+
+    async function loadOpenDotaHeroes() {
+      try {
+        const cachedRaw = localStorage.getItem(OPENDOTA_HEROES_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && cached.ts && (Date.now() - cached.ts < OPENDOTA_CACHE_TTL_MS) && cached.data) {
+            indexOpenDotaHeroes(cached.data);
+            return;
+          }
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(OPENDOTA_HEROES_API, { mode: 'cors' });
+        if (!res.ok) return;
+        const data = await res.json();
+        try { localStorage.setItem(OPENDOTA_HEROES_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+        indexOpenDotaHeroes(data);
+        renderHeroesGrid();
+      } catch (_) {}
+    }
+
+    function indexOpenDotaHeroes(data) {
+      if (!data || typeof data !== 'object') return;
+      Object.values(data).forEach(h => {
+        if (!h || !h.name || !h.img) return;
+        const slug = String(h.name).replace(/^npc_dota_hero_/, '');
+        const imgPath = String(h.img).startsWith('/') ? h.img : `/${h.img}`;
+        openDotaHeroIndex[slug] = STEAM_CDN_HOSTS.map(host => `${host}${imgPath}`);
+      });
+    }
+
+    // =========================================================================
+    // 4. STAGES PAGE
+    // =========================================================================
+    function renderStages() {
+      document.querySelectorAll('.stage-filter-btn').forEach(btn => {
+        const active = btn.dataset.stageFilter === activeStageFilter;
+        btn.classList.toggle('bg-mom-card', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      const container = document.getElementById('stages-container');
+      const visibleStages = STAGES.filter(s => activeStageFilter === 'all' || activeStageFilter === 'boss' || s.stage === activeStageFilter);
+
+      const allLightbox = [];
+      visibleStages.forEach(s => {
+        s.rounds.forEach(r => {
+          if (activeStageFilter === 'boss' && !r.boss) return;
+          allLightbox.push({ src: r.src, title: `${s.title} — ${r.label}` });
+        });
+      });
+
+      let globalIdx = 0;
+      container.innerHTML = visibleStages.map(s => {
+        const rounds = activeStageFilter === 'boss' ? s.rounds.filter(r => r.boss) : s.rounds;
+        if (!rounds.length) return '';
+
+        const cardsHtml = rounds.map(r => {
+          const idx = globalIdx++;
+          const badge = r.boss
+            ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-mom-gold/15 text-mom-gold border border-mom-gold/30">Boss</span>`
+            : `<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-mom-accent/15 text-blue-300 border border-mom-accent/30">Fight</span>`;
+
+          return `
+            <div class="img-zoom-card bg-mom-surface border ${r.boss ? 'border-mom-gold/35' : 'border-mom-border'} rounded-xl overflow-hidden cursor-pointer"
+                 onclick='openLightbox(${JSON.stringify(allLightbox)}, ${idx})'>
+              <div class="px-3.5 py-2.5 border-b border-mom-border/70 flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-semibold ${r.boss ? 'text-mom-goldLight' : 'text-slate-100'} truncate">${r.label}</span>
+                ${badge}
+              </div>
+              <img src="${r.src}" alt="${r.label}" loading="lazy" class="w-full h-auto block" />
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-base sm:text-lg font-bold text-white">${s.title}</h2>
+              <span class="text-xs text-slate-500">${rounds.length} ${rounds.length === 1 ? 'round' : 'rounds'}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.stage-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStageFilter = btn.dataset.stageFilter;
+        renderStages();
+      });
+    });
+
+    // =========================================================================
+    // 5. ANTIQUE TRACKER (Transposed from Dota-2-Antique.html)
+    // =========================================================================
+    const DEFAULT_ITEMS = [
+      {
+        id: 'book-of-the-dead',
+        name: 'Book of the Dead',
+        components: ['Necronomicon 3'],
+        note: 'Summons 2 warriors and 2 archers for 65s.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'devils-will',
+        name: "Devil's Will",
+        components: ['Dagon 5'],
+        note: 'The blast deals 900 magic damage. Killing captains with it makes it stronger.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'spell-prism',
+        name: 'Spell Prism',
+        components: ['Quickening Charm', 'Ultimate Orb'],
+        note: '-20% spell and item cooldowns. Stacks with Octarine Core.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'timeless-relic',
+        name: 'Timeless Relic',
+        components: ["Fairy's Trinket", 'Mystic Staff'],
+        note: '+15% spell damage and duration of your debuffs.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'telescope',
+        name: 'Telescope',
+        components: ['Keen Optic', 'Aether Lens', 'Ultimate Orb'],
+        note: 'Aura: +150 cast range for allies and +150 attack range for ranged allies.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'wand-of-the-brine',
+        name: 'Wand of the Brine',
+        components: ['Mystic Staff', 'Kaya'],
+        note: 'An ally is invulnerable for 3s and restores 130 health per second.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'force-boots',
+        name: 'Force Boots',
+        components: ['Boots of Speed', 'Force Staff', 'Aether Lens'],
+        note: 'Pushes the target 750 units. When used on an ally, also dispels effects.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'trickster-cloak',
+        name: 'Trickster Cloak',
+        components: ['Solar Crest', 'Glimmer Cape'],
+        note: 'You and an ally get invisibility and a 550-damage barrier.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'ballista',
+        name: 'Ballista',
+        components: ['Enchanted Quiver', 'Dragon Lance'],
+        note: "A strike that can't miss, once every 4s: +250 magic damage.",
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'khanda',
+        name: 'Khanda',
+        components: ['Phylactery', 'Crystalys'],
+        note: 'Once every 8s, a single-target spell deals an extra 150 + 60% of attack damage.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'paladin-sword',
+        name: 'Paladin Sword',
+        components: ['Sange', 'Vampire Fangs'],
+        note: 'Lifesteal: 20% from attacks and 10% from spells.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'penta-edged-sword',
+        name: 'Penta-Edged Sword',
+        components: ['Broom Handle', 'Broadsword', 'Sacred Relic'],
+        note: "Once every 5s, a 185% crit. Slows the target's movement and attacks for 3s.",
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'princes-knife',
+        name: "Prince's Knife",
+        components: ['Falcon Blade', 'Mage Slayer'],
+        note: 'Once every 10s, an attack turns the enemy into a critter for 1.5s.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'slippers-of-the-abyss',
+        name: 'Slippers of the Abyss',
+        components: ['Phase Boots', 'Mask of Madness', 'Talisman of Evasion'],
+        note: 'For 4s, grants +110 attack speed and lets you pass through enemies.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'watchers-gaze',
+        name: "Watcher's Gaze",
+        components: ['Desolator', 'Helm of Iron Will'],
+        note: 'Enemies in front of you turn to stone for 4s and take 25% more physical damage.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'havoc-hammer',
+        name: 'Havoc Hammer',
+        components: ['Reaver', 'Chasm Stone', 'Mithril Hammer'],
+        note: 'Pulls enemies in and slows them by 55% for 3s. Damage scales with strength.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'elven-tunic',
+        name: 'Elven Tunic',
+        components: ['Pelt of the Old Wolf', 'Hyperstone', 'Talisman of Evasion'],
+        note: '30% evasion, +60 attack speed, +6 armor and +30 movement speed.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'giants-ring',
+        name: "Giant's Ring",
+        components: ['Ring of Health', 'Reaver', 'Ogre Axe'],
+        note: 'You can walk through enemies. Those under your feet take magic damage equal to your strength every second.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'minotaur-horn',
+        name: 'Minotaur Horn',
+        components: ['Sange', 'Vanguard', 'Wind Lace'],
+        note: 'A charge stuns the target for 1.5s. Debuff immunity lasts another 3s after the charge.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'vambrace',
+        name: 'Vambrace',
+        components: ['2 × Bracer / Null Talisman / Wraith Band'],
+        note: 'Switch attributes: +15 to the selected one, +10 to the others.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'treads-of-ermacor',
+        name: 'Treads of Ermacor',
+        components: ['Power Treads', 'Vambrace'],
+        note: '+30 to the selected attribute, +12 to the others. +70 movement speed.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'trident',
+        name: 'Trident',
+        components: ['Kaya', 'Sange', 'Yasha'],
+        note: '+30 to all attributes, damage and attack speed. A ready-made pair of the blades plus the third also works.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'grove-bow',
+        name: 'Grove Bow',
+        components: ['Blitz Knuckles', 'Band of Elvenskin', "Sage's Mask"],
+        note: "Attacks reduce the target's magic resistance by 20% for 6s.",
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'imp-claw',
+        name: 'Imp Claw',
+        components: ['Claymore', 'Blades of Attack'],
+        note: '+45 damage. Once every 5s, your next attack deals 185% damage.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'enchanted-quiver',
+        name: 'Enchanted Quiver',
+        components: ['Broadsword', 'Staff of Wizardry'],
+        note: "For Ballista. Once every 4s, a strike that can't miss deals an extra 275 magic damage.",
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'pelt-of-the-old-wolf',
+        name: 'Pelt of the Old Wolf',
+        components: ['Wind Lace', 'Ring of Protection', 'Talisman of Evasion'],
+        note: 'For Elven Tunic. +4 armor, +25 movement speed and 16% evasion.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'broom-handle',
+        name: 'Broom Handle',
+        components: ['Ring of Protection', 'Quelling Blade'],
+        note: 'For Penta-Edged Sword. Grants damage, armor and melee attack range.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'vampire-fangs',
+        name: 'Vampire Fangs',
+        components: ['Morbid Mask', 'Voodoo Mask'],
+        note: 'For Paladin Sword. Heals you from attack and spell damage.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'fairys-trinket',
+        name: "Fairy's Trinket",
+        components: ['Fluffy Hat', 'Mantle of Intelligence'],
+        note: 'For Timeless Relic. +5% spell damage and -5% mana cost.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'quickening-charm',
+        name: 'Quickening Charm',
+        components: ['Perseverance'],
+        note: 'For Spell Prism. Reduces spell and item cooldowns by 12%.',
+        crafted: false,
+        custom: false
+      },
+      {
+        id: 'keen-optic',
+        name: 'Keen Optic',
+        components: ["Sage's Mask", 'Mantle of Intelligence'],
+        note: 'For Telescope. +85 cast range, +5 intelligence and +1.4 mana per second.',
+        crafted: false,
+        custom: false
+      }
+    ];
+
+    const openDotaIconIndex = Object.create(null);
+
+    function dedupeUrls(list) {
+      const seen = new Set();
+      const out = [];
+      for (const u of list) {
+        if (u && !seen.has(u)) {
+          seen.add(u);
+          out.push(u);
+        }
+      }
+      return out;
+    }
+
+    function buildIconUrls(steamSlugs = [], liquipediaFiles = []) {
+      const urls = [];
+      steamSlugs.forEach(s => {
+        if (!s) return;
+        STEAM_CDN_HOSTS.forEach(host => {
+          urls.push(`${host}/apps/dota2/images/dota_react/items/${s}.png`);
+        });
+        urls.push(`${STEAM_LEGACY_ITEM_CDN}/${s}_lg.png`);
+      });
+      liquipediaFiles.forEach(f => {
+        if (f) urls.push(`${LIQUIPEDIA_FILE_CDN}/${encodeURIComponent(f)}`);
+      });
+      return dedupeUrls(urls);
+    }
+
+    function normalizeIconKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+    }
+
+    function indexOpenDotaItems(data) {
+      if (!data || typeof data !== 'object') return 0;
+      let count = 0;
+      Object.entries(data).forEach(([internalKey, item]) => {
+        if (!item || !item.img) return;
+        const imgPath = String(item.img).startsWith('/') ? item.img : `/${item.img}`;
+        const candidateUrls = STEAM_CDN_HOSTS.map(host => `${host}${imgPath}`);
+        const keysToRegister = new Set();
+        keysToRegister.add(normalizeIconKey(internalKey));
+        keysToRegister.add(normalizeIconKey(internalKey.replace(/_/g, ' ')));
+        if (item.dname) keysToRegister.add(normalizeIconKey(item.dname));
+        keysToRegister.forEach(k => {
+          if (k && !openDotaIconIndex[k]) {
+            openDotaIconIndex[k] = candidateUrls;
+            count++;
+          }
+        });
+      });
+      return count;
+    }
+
+    async function loadOpenDotaConstants() {
+      try {
+        const cachedRaw = localStorage.getItem(OPENDOTA_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && cached.ts && (Date.now() - cached.ts < OPENDOTA_CACHE_TTL_MS) && cached.data) {
+            if (indexOpenDotaItems(cached.data) > 0) {
+              render();
+              if (!galleryModal.classList.contains('hidden')) renderGalleryGrid();
+            }
+            return;
+          }
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(OPENDOTA_ITEMS_API, { mode: 'cors' });
+        if (!res.ok) return;
+        const data = await res.json();
+        try { localStorage.setItem(OPENDOTA_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+        if (indexOpenDotaItems(data) > 0) {
+          render();
+          if (!galleryModal.classList.contains('hidden')) renderGalleryGrid();
+        }
+      } catch (_) {}
+    }
+
+    const LIQUIPEDIA_ICON_MAP = {
+      "devil's will": {
+        wikiSlug: 'Dagon',
+        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png', 'Dagon_icon.png']),
+        accent: 'from-rose-600 to-amber-500'
+      },
+      'wand of the brine': {
+        wikiSlug: 'Wand_of_the_Brine',
+        urls: buildIconUrls(['wand_of_the_brine'], ['Wand_of_the_Brine_icon.png']),
+        accent: 'from-purple-500 to-indigo-700'
+      },
+      'trickster cloak': {
+        wikiSlug: 'Trickster_Cloak',
+        urls: buildIconUrls(['trickster_cloak'], ['Trickster_Cloak_icon.png']),
+        accent: 'from-emerald-500 to-teal-700'
+      },
+      'paladin sword': {
+        wikiSlug: 'Paladin_Sword',
+        urls: buildIconUrls(['paladin_sword'], ['Paladin_Sword_icon.png']),
+        accent: 'from-lime-500 to-green-700'
+      },
+      'penta-edged sword': {
+        wikiSlug: 'Penta-Edged_Sword',
+        urls: buildIconUrls(['penta_edged_sword'], ['Penta-Edged_Sword_icon.png']),
+        accent: 'from-red-600 to-rose-800'
+      },
+      'grove bow': {
+        wikiSlug: 'Grove_Bow',
+        urls: buildIconUrls(['grove_bow'], ['Grove_Bow_icon.png']),
+        accent: 'from-emerald-500 to-green-700'
+      },
+      'imp claw': {
+        wikiSlug: 'Imp_Claw',
+        urls: buildIconUrls(['imp_claw'], ['Imp_Claw_icon.png']),
+        accent: 'from-purple-600 to-violet-800'
+      },
+      'pelt of the old wolf': {
+        wikiSlug: 'Pelt_of_the_Old_Wolf',
+        urls: buildIconUrls(['pelt_of_the_old_wolf'], ['Pelt_of_the_Old_Wolf_icon.png']),
+        accent: 'from-emerald-600 to-slate-700'
+      },
+      'boots of speed': {
+        wikiSlug: 'Boots_of_Speed',
+        urls: buildIconUrls(['boots'], ['Boots_of_Speed_icon.png']),
+        accent: 'from-amber-700 to-stone-700'
+      },
+      'solar crest': {
+        wikiSlug: 'Solar_Crest',
+        urls: buildIconUrls(['solar_crest'], ['Solar_Crest_icon.png']),
+        accent: 'from-amber-500 to-orange-700'
+      },
+      'glimmer cape': {
+        wikiSlug: 'Glimmer_Cape',
+        urls: buildIconUrls(['glimmer_cape'], ['Glimmer_Cape_icon.png']),
+        accent: 'from-blue-500 to-indigo-700'
+      },
+      'mage slayer': {
+        wikiSlug: 'Mage_Slayer',
+        urls: buildIconUrls(['mage_slayer'], ['Mage_Slayer_icon.png']),
+        accent: 'from-purple-500 to-indigo-700'
+      },
+      'phase boots': {
+        wikiSlug: 'Phase_Boots',
+        urls: buildIconUrls(['phase_boots'], ['Phase_Boots_icon.png']),
+        accent: 'from-purple-600 to-indigo-800'
+      },
+      'mask of madness': {
+        wikiSlug: 'Mask_of_Madness',
+        urls: buildIconUrls(['mask_of_madness'], ['Mask_of_Madness_icon.png']),
+        accent: 'from-red-600 to-rose-800'
+      },
+      'staff of wizardry': {
+        wikiSlug: 'Staff_of_Wizardry',
+        urls: buildIconUrls(['staff_of_wizardry'], ['Staff_of_Wizardry_icon.png']),
+        accent: 'from-sky-500 to-blue-700'
+      },
+      'ring of protection': {
+        wikiSlug: 'Ring_of_Protection',
+        urls: buildIconUrls(['ring_of_protection'], ['Ring_of_Protection_icon.png']),
+        accent: 'from-slate-400 to-slate-600'
+      },
+      'quelling blade': {
+        wikiSlug: 'Quelling_Blade',
+        urls: buildIconUrls(['quelling_blade'], ['Quelling_Blade_icon.png']),
+        accent: 'from-stone-500 to-amber-700'
+      },
+      'morbid mask': {
+        wikiSlug: 'Morbid_Mask',
+        urls: buildIconUrls(['lifesteal'], ['Morbid_Mask_icon.png']),
+        accent: 'from-red-600 to-stone-700'
+      },
+      'voodoo mask': {
+        wikiSlug: 'Voodoo_Mask',
+        urls: buildIconUrls(['voodoo_mask'], ['Voodoo_Mask_icon.png']),
+        accent: 'from-purple-500 to-fuchsia-700'
+      },
+      'fluffy hat': {
+        wikiSlug: 'Fluffy_Hat',
+        urls: buildIconUrls(['fluffy_hat'], ['Fluffy_Hat_icon.png']),
+        accent: 'from-rose-400 to-pink-600'
+      },
+      'mantle of intelligence': {
+        wikiSlug: 'Mantle_of_Intelligence',
+        urls: buildIconUrls(['mantle'], ['Mantle_of_Intelligence_icon.png']),
+        accent: 'from-sky-500 to-blue-700'
+      },
+      'perseverance': {
+        wikiSlug: 'Perseverance',
+        urls: buildIconUrls(['pers'], ['Perseverance_icon.png']),
+        accent: 'from-rose-500 to-amber-600'
+      },
+      "sage's mask": {
+        wikiSlug: "Sage's_Mask",
+        urls: buildIconUrls(['sobi_mask'], ["Sage's_Mask_icon.png"]),
+        accent: 'from-indigo-500 to-purple-700'
+      },
+      'power treads': {
+        wikiSlug: 'Power_Treads',
+        urls: buildIconUrls(['power_treads'], ['Power_Treads_icon.png']),
+        accent: 'from-amber-600 to-stone-700'
+      },
+      'blitz knuckles': {
+        wikiSlug: 'Blitz_Knuckles',
+        urls: buildIconUrls(['blitz_knuckles'], ['Blitz_Knuckles_icon.png']),
+        accent: 'from-emerald-500 to-green-700'
+      },
+      'band of elvenskin': {
+        wikiSlug: 'Band_of_Elvenskin',
+        urls: buildIconUrls(['boots_of_elves'], ['Band_of_Elvenskin_icon.png']),
+        accent: 'from-lime-500 to-emerald-700'
+      },
+      'claymore': {
+        wikiSlug: 'Claymore',
+        urls: buildIconUrls(['claymore'], ['Claymore_icon.png']),
+        accent: 'from-slate-400 to-slate-700'
+      },
+      'blades of attack': {
+        wikiSlug: 'Blades_of_Attack',
+        urls: buildIconUrls(['blades_of_attack'], ['Blades_of_Attack_icon.png']),
+        accent: 'from-amber-500 to-stone-700'
+      },
+      '2 × bracer / null talisman / wraith band': {
+        wikiSlug: 'Bracer',
+        urls: buildIconUrls(['bracer', 'null_talisman', 'wraith_band'], ['Bracer_icon.png']),
+        accent: 'from-amber-600 to-red-700'
+      },
+      // Antique / Result Items
+      'trident': {
+        wikiSlug: 'Trident',
+        urls: buildIconUrls(['trident'], ['Trident_icon.png']),
+        accent: 'from-cyan-500 to-indigo-600'
+      },
+      'dagon 6': {
+        wikiSlug: 'Dagon',
+        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png', 'Dagon_icon.png']),
+        accent: 'from-rose-600 to-amber-500'
+      },
+      'timeless relic': {
+        wikiSlug: 'Timeless_Relic',
+        urls: buildIconUrls(['timeless_relic'], ['Timeless_Relic_icon.png']),
+        accent: 'from-amber-500 to-yellow-700'
+      },
+      'force boots': {
+        wikiSlug: 'Force_Boots',
+        urls: buildIconUrls(['force_boots'], ['Force_Boots_icon.png']),
+        accent: 'from-sky-500 to-blue-700'
+      },
+      'ballista': {
+        wikiSlug: 'Ballista',
+        urls: buildIconUrls(['ballista'], ['Ballista_icon.png']),
+        accent: 'from-emerald-600 to-teal-800'
+      },
+      'elven tunic': {
+        wikiSlug: 'Elven_Tunic',
+        urls: buildIconUrls(['elven_tunic', 'elvish_tunic'], ['Elven_Tunic_icon.png']),
+        accent: 'from-lime-600 to-emerald-800'
+      },
+      "prince's knife": {
+        wikiSlug: "Prince's_Knife",
+        urls: buildIconUrls(['princes_knife', 'prince_knife'], ["Prince's_Knife_icon.png"]),
+        accent: 'from-violet-600 to-fuchsia-800'
+      },
+      'treads of ermacor': {
+        wikiSlug: 'Treads_of_Ermacor',
+        urls: buildIconUrls(['treads_of_ermacor', 'power_treads'], ['Treads_of_Ermacor_icon.png', 'Power_Treads_icon.png']),
+        accent: 'from-orange-600 to-amber-800'
+      },
+      'minotaur horn': {
+        wikiSlug: 'Minotaur_Horn',
+        urls: buildIconUrls(['minotaur_horn'], ['Minotaur_Horn_icon.png']),
+        accent: 'from-red-700 to-stone-800'
+      },
+      "giant's ring": {
+        wikiSlug: "Giant's_Ring",
+        urls: buildIconUrls(['giants_ring', 'giant_ring'], ["Giant's_Ring_icon.png"]),
+        accent: 'from-amber-600 to-stone-700'
+      },
+      'havoc hammer': {
+        wikiSlug: 'Havoc_Hammer',
+        urls: buildIconUrls(['havoc_hammer'], ['Havoc_Hammer_icon.png']),
+        accent: 'from-red-600 to-orange-800'
+      },
+      "paladin's sword": {
+        wikiSlug: "Paladin's_Sword",
+        urls: buildIconUrls(['paladin_sword', 'paladins_sword'], ["Paladin's_Sword_icon.png"]),
+        accent: 'from-yellow-400 to-amber-700'
+      },
+      'penta-edge sword': {
+        wikiSlug: 'Penta-Edged_Sword',
+        urls: buildIconUrls(['penta_edged_sword'], ['Penta-Edged_Sword_icon.png']),
+        accent: 'from-slate-400 to-zinc-700'
+      },
+      'spell prism': {
+        wikiSlug: 'Spell_Prism',
+        urls: buildIconUrls(['spell_prism'], ['Spell_Prism_icon.png']),
+        accent: 'from-indigo-500 to-purple-700'
+      },
+      'telescope': {
+        wikiSlug: 'Telescope',
+        urls: buildIconUrls(['spyglass', 'telescope'], ['Telescope_icon.png']),
+        accent: 'from-teal-500 to-cyan-800'
+      },
+      'book of the dead': {
+        wikiSlug: 'Book_of_the_Dead',
+        urls: buildIconUrls(['demonicon', 'book_of_the_dead'], ['Book_of_the_Dead_icon.png']),
+        accent: 'from-red-800 to-neutral-900'
+      },
+      'vambrace': {
+        wikiSlug: 'Vambrace',
+        urls: buildIconUrls(['vambrace'], ['Vambrace_icon.png']),
+        accent: 'from-amber-500 to-red-800'
+      },
+      'trickster cape': {
+        wikiSlug: 'Trickster_Cape',
+        urls: buildIconUrls(['trickster_cape'], ['Trickster_Cape_icon.png']),
+        accent: 'from-purple-600 to-indigo-900'
+      },
+      'wand of brine': {
+        wikiSlug: 'Wand_of_Brine',
+        urls: buildIconUrls(['wand_of_the_brine', 'wand_of_brine', 'kaya'], ['Wand_of_the_Brine_icon.png', 'Wand_of_Brine_icon.png']),
+        accent: 'from-sky-400 to-cyan-700'
+      },
+      "watcher's gaze": {
+        wikiSlug: "Watcher's_Gaze",
+        urls: buildIconUrls(['watchers_gaze', 'watcher_gaze', 'desolator'], ["Watcher's_Gaze_icon.png"]),
+        accent: 'from-orange-600 to-red-900'
+      },
+      'slippers of the abyss': {
+        wikiSlug: 'Slippers_of_the_Abyss',
+        urls: buildIconUrls(['slippers_of_the_abyss', 'phase_boots'], ['Slippers_of_the_Abyss_icon.png']),
+        accent: 'from-fuchsia-700 to-slate-900'
+      },
+
+      // Components & Shop Items
+      'khanda': {
+        wikiSlug: 'Khanda',
+        urls: buildIconUrls(['khanda'], ['Khanda_icon.png']),
+        accent: 'from-violet-600 to-indigo-900'
+      },
+      'phylactery': {
+        wikiSlug: 'Phylactery',
+        urls: buildIconUrls(['phylactery'], ['Phylactery_icon.png']),
+        accent: 'from-purple-500 to-indigo-800'
+      },
+      'crystalys': {
+        wikiSlug: 'Crystalys',
+        urls: buildIconUrls(['crystalys'], ['Crystalys_icon.png']),
+        accent: 'from-rose-500 to-red-800'
+      },
+      'wind lace': {
+        wikiSlug: 'Wind_Lace',
+        urls: buildIconUrls(['wind_lace'], ['Wind_Lace_icon.png']),
+        accent: 'from-emerald-400 to-teal-700'
+      },
+      'ring of health': {
+        wikiSlug: 'Ring_of_Health',
+        urls: buildIconUrls(['ring_of_health'], ['Ring_of_Health_icon.png']),
+        accent: 'from-red-500 to-rose-800'
+      },
+      'reaver': {
+        wikiSlug: 'Reaver',
+        urls: buildIconUrls(['reaver'], ['Reaver_icon.png']),
+        accent: 'from-red-700 to-stone-900'
+      },
+      'ogre axe': {
+        wikiSlug: 'Ogre_Axe',
+        urls: buildIconUrls(['ogre_axe'], ['Ogre_Axe_icon.png']),
+        accent: 'from-red-600 to-amber-800'
+      },
+      'chasm stone': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['chasm_stone'], ['Chasm_Stone_icon.png']),
+        accent: 'from-violet-600 to-slate-800'
+      },
+      'mithril hammer': {
+        wikiSlug: 'Mithril_Hammer',
+        urls: buildIconUrls(['mithril_hammer'], ['Mithril_Hammer_icon.png']),
+        accent: 'from-slate-400 to-sky-800'
+      },
+      'sacred relic': {
+        wikiSlug: 'Sacred_Relic',
+        urls: buildIconUrls(['sacred_relic'], ['Sacred_Relic_icon.png']),
+        accent: 'from-yellow-400 to-amber-700'
+      },
+      'broad sword': {
+        wikiSlug: 'Broadsword',
+        urls: buildIconUrls(['broadsword'], ['Broadsword_icon.png']),
+        accent: 'from-slate-400 to-zinc-700'
+      },
+      'kaya': {
+        wikiSlug: 'Kaya',
+        urls: buildIconUrls(['kaya'], ['Kaya_icon.png']),
+        accent: 'from-sky-500 to-blue-700'
+      },
+      'sange': {
+        wikiSlug: 'Sange',
+        urls: buildIconUrls(['sange'], ['Sange_icon.png']),
+        accent: 'from-red-600 to-rose-800'
+      },
+      'yasha': {
+        wikiSlug: 'Yasha',
+        urls: buildIconUrls(['yasha'], ['Yasha_icon.png']),
+        accent: 'from-emerald-500 to-green-700'
+      },
+      'recipe': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['recipe'], ['Recipe_icon.png']),
+        accent: 'from-amber-600 to-yellow-800'
+      },
+      'dagon 5': {
+        wikiSlug: 'Dagon',
+        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png']),
+        accent: 'from-rose-600 to-red-900'
+      },
+      "fairy's trinket": {
+        wikiSlug: "Fairy's_Trinket",
+        urls: buildIconUrls(['mysterious_hat', 'fairys_trinket'], ["Fairy's_Trinket_icon.png"]),
+        accent: 'from-pink-500 to-purple-700'
+      },
+      'mystic staff': {
+        wikiSlug: 'Mystic_Staff',
+        urls: buildIconUrls(['mystic_staff'], ['Mystic_Staff_icon.png']),
+        accent: 'from-teal-500 to-emerald-700'
+      },
+      'force staff': {
+        wikiSlug: 'Force_Staff',
+        urls: buildIconUrls(['force_staff'], ['Force_Staff_icon.png']),
+        accent: 'from-sky-500 to-cyan-700'
+      },
+      'brown boots': {
+        wikiSlug: 'Boots_of_Speed',
+        urls: buildIconUrls(['boots'], ['Boots_of_Speed_icon.png']),
+        accent: 'from-amber-700 to-stone-800'
+      },
+      'aether': {
+        wikiSlug: 'Aether_Lens',
+        urls: buildIconUrls(['aether_lens'], ['Aether_Lens_icon.png']),
+        accent: 'from-cyan-500 to-blue-700'
+      },
+      'enchanted quiver': {
+        wikiSlug: 'Enchanted_Quiver',
+        urls: buildIconUrls(['enchanted_quiver'], ['Enchanted_Quiver_icon.png']),
+        accent: 'from-emerald-600 to-teal-800'
+      },
+      'dragon lance': {
+        wikiSlug: 'Dragon_Lance',
+        urls: buildIconUrls(['dragon_lance'], ['Dragon_Lance_icon.png']),
+        accent: 'from-teal-600 to-emerald-800'
+      },
+      'wolf pelt': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['wolf_pelt', 'fur_cloak'], ['Wolf_Pelt_icon.png']),
+        accent: 'from-slate-500 to-zinc-700'
+      },
+      'hyperstone': {
+        wikiSlug: 'Hyperstone',
+        urls: buildIconUrls(['hyperstone'], ['Hyperstone_icon.png']),
+        accent: 'from-amber-500 to-orange-700'
+      },
+      'talisman of evasion': {
+        wikiSlug: 'Talisman_of_Evasion',
+        urls: buildIconUrls(['talisman_of_evasion'], ['Talisman_of_Evasion_icon.png']),
+        accent: 'from-emerald-500 to-green-800'
+      },
+      'mageslayer': {
+        wikiSlug: 'Mage_Slayer',
+        urls: buildIconUrls(['mage_slayer'], ['Mage_Slayer_icon.png']),
+        accent: 'from-purple-600 to-violet-800'
+      },
+      'falcon blade': {
+        wikiSlug: 'Falcon_Blade',
+        urls: buildIconUrls(['falcon_blade'], ['Falcon_Blade_icon.png']),
+        accent: 'from-amber-500 to-red-700'
+      },
+      'treads': {
+        wikiSlug: 'Power_Treads',
+        urls: buildIconUrls(['power_treads'], ['Power_Treads_icon.png']),
+        accent: 'from-amber-600 to-yellow-800'
+      },
+      'vanguard': {
+        wikiSlug: 'Vanguard',
+        urls: buildIconUrls(['vanguard'], ['Vanguard_icon.png']),
+        accent: 'from-red-600 to-stone-800'
+      },
+      'vampire fangs': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['vampire_fangs'], ['Vampire_Fangs_icon.png']),
+        accent: 'from-red-700 to-rose-950'
+      },
+      'broom handle': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['broom_handle'], ['Broom_Handle_icon.png']),
+        accent: 'from-amber-600 to-stone-700'
+      },
+      'quickening charm': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['quickening_charm'], ['Quickening_Charm_icon.png']),
+        accent: 'from-cyan-500 to-indigo-700'
+      },
+      'aether lens': {
+        wikiSlug: 'Aether_Lens',
+        urls: buildIconUrls(['aether_lens'], ['Aether_Lens_icon.png']),
+        accent: 'from-cyan-500 to-blue-700'
+      },
+      'keen optic': {
+        wikiSlug: 'Portal:Items',
+        urls: buildIconUrls(['keen_optic'], ['Keen_Optic_icon.png']),
+        accent: 'from-teal-500 to-cyan-700'
+      },
+      'ultimate orb': {
+        wikiSlug: 'Ultimate_Orb',
+        urls: buildIconUrls(['ultimate_orb'], ['Ultimate_Orb_icon.png']),
+        accent: 'from-sky-400 to-indigo-700'
+      },
+      'necronomicon 3': {
+        wikiSlug: 'Necronomicon',
+        urls: buildIconUrls(['necronomicon_3', 'necronomicon'], ['Necronomicon_3_icon.png']),
+        accent: 'from-red-700 to-purple-900'
+      },
+      'null talisman/wraith band/bracer': {
+        wikiSlug: 'Portal:Items',
+        multiUrls: [
+          buildIconUrls(['null_talisman'], ['Null_Talisman_icon.png']),
+          buildIconUrls(['wraith_band'], ['Wraith_Band_icon.png']),
+          buildIconUrls(['bracer'], ['Bracer_icon.png'])
+        ],
+        urls: buildIconUrls(['null_talisman'], ['Null_Talisman_icon.png']),
+        accent: 'from-fuchsia-600 to-indigo-800'
+      },
+      'solar': {
+        wikiSlug: 'Solar_Crest',
+        urls: buildIconUrls(['solar_crest'], ['Solar_Crest_icon.png']),
+        accent: 'from-yellow-400 to-amber-600'
+      },
+      'glimmer': {
+        wikiSlug: 'Glimmer_Cape',
+        urls: buildIconUrls(['glimmer_cape'], ['Glimmer_Cape_icon.png']),
+        accent: 'from-amber-400 to-purple-700'
+      },
+      'desolator': {
+        wikiSlug: 'Desolator',
+        urls: buildIconUrls(['desolator'], ['Desolator_icon.png']),
+        accent: 'from-red-600 to-orange-900'
+      },
+      'helm of iron will': {
+        wikiSlug: 'Helm_of_Iron_Will',
+        urls: buildIconUrls(['helm_of_iron_will'], ['Helm_of_Iron_Will_icon.png']),
+        accent: 'from-slate-400 to-zinc-700'
+      },
+      'mask': {
+        wikiSlug: 'Morbid_Mask',
+        urls: buildIconUrls(['morbid_mask'], ['Morbid_Mask_icon.png']),
+        accent: 'from-rose-600 to-slate-800'
+      },
+      'phase': {
+        wikiSlug: 'Phase_Boots',
+        urls: buildIconUrls(['phase_boots'], ['Phase_Boots_icon.png']),
+        accent: 'from-red-600 to-amber-700'
+      }
+    };
+
+    function createFallbackDataUri(name) {
+      const initials = String(name || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="88" height="64" viewBox="0 0 88 64"><rect width="88" height="64" rx="8" fill="#1b2640"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#e5b85c" font-family="Inter,sans-serif" font-size="22" font-weight="700">${initials}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function resolveIconInfo(name) {
+      const key = normalizeIconKey(name);
+      const entry = LIQUIPEDIA_ICON_MAP[key];
+      const odUrls = openDotaIconIndex[key] || [];
+      const urls = dedupeUrls([...(entry ? entry.urls : []), ...odUrls]);
+      return {
+        urls,
+        wikiSlug: entry ? entry.wikiSlug : null,
+        fallback: createFallbackDataUri(name)
+      };
+    }
+
+    window.handleItemIconError = function(img) {
+      const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+      const next = Number(img.dataset.idx || '0') + 1;
+      if (next < list.length) {
+        img.dataset.idx = String(next);
+        img.src = list[next];
+      } else {
+        img.onerror = null;
+        img.src = img.dataset.fallback || createFallbackDataUri(img.alt);
+      }
+    };
+
+    function renderItemIconHTML(name, sizeClass = 'w-11 h-8') {
+      if (!showIcons || name === '?') return '';
+      const info = resolveIconInfo(name);
+      const src = info.urls[0] || info.fallback;
+      return `<img src="${src}" data-fallbacks="${info.urls.join('|')}" data-idx="0" data-fallback="${info.fallback}" onerror="handleItemIconError(this)" alt="${escapeHTML(name)}" loading="lazy" class="${sizeClass} rounded object-cover border border-mom-border shrink-0 bg-mom-bg" />`;
+    }
+
+    const STORAGE_KEY = 'dota2_midway_companion_checklist_v1';
+    const ICON_PREF_KEY = 'dota2_midway_icons_enabled_v1';
+
+    let items = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let showIcons = localStorage.getItem(ICON_PREF_KEY) !== 'false';
+    let editingComponent = null;
+    let editingNoteId = null;
+
+    const itemsGrid = document.getElementById('items-grid');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const progressCountEl = document.getElementById('progress-count');
+    const progressPercentEl = document.getElementById('progress-percent');
+    const progressBarEl = document.getElementById('progress-bar');
+    const unknownCountLabel = document.getElementById('unknown-count-label');
+    const addModal = document.getElementById('add-modal');
+    const resetModal = document.getElementById('reset-modal');
+    const restoreModal = document.getElementById('restore-modal');
+    const galleryModal = document.getElementById('gallery-modal');
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (_) {}
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS)).map(i => ({ ...i, crafted: false }));
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+    }
+
+    function syncIconToggleButton() {
+      const btn = document.getElementById('toggle-icons-btn');
+      const label = document.getElementById('toggle-icons-label');
+      btn.setAttribute('aria-pressed', String(showIcons));
+      label.textContent = showIcons ? 'Icons: On' : 'Icons: Off';
+    }
+
+    function hasUnknownComponent(item) {
+      return Array.isArray(item.components) && item.components.some(c => c.trim() === '?' || c.includes('?'));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2400);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function updateStats() {
+      const total = items.length;
+      const crafted = items.filter(i => i.crafted).length;
+      const uncrafted = total - crafted;
+      const incomplete = items.filter(hasUnknownComponent).length;
+      const pct = total ? Math.round((crafted / total) * 100) : 0;
+
+      progressCountEl.textContent = `${crafted} / ${total}`;
+      progressPercentEl.textContent = `(${pct}%)`;
+      progressBarEl.style.width = `${pct}%`;
+      unknownCountLabel.textContent = `${incomplete} incomplete ${incomplete === 1 ? 'recipe' : 'recipes'}`;
+
+      document.getElementById('badge-all').textContent = `(${total})`;
+      document.getElementById('badge-uncrafted').textContent = `(${uncrafted})`;
+      document.getElementById('badge-crafted').textContent = `(${crafted})`;
+      document.getElementById('badge-incomplete').textContent = `(${incomplete})`;
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return items.filter(item => {
+        if (currentFilter === 'crafted' && !item.crafted) return false;
+        if (currentFilter === 'uncrafted' && item.crafted) return false;
+        if (currentFilter === 'incomplete' && !hasUnknownComponent(item)) return false;
+        if (q) {
+          const hay = [item.name, ...(item.components || []), item.note || ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      updateStats();
+      const filtered = getFilteredItems();
+
+      if (filtered.length === 0) {
+        itemsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      itemsGrid.innerHTML = filtered.map(item => {
+        const comps = (item.components || []).map((comp, idx) => {
+          const isEditing = editingComponent && editingComponent.itemId === item.id && editingComponent.compIdx === idx;
+          if (isEditing) {
+            return `<input type="text" value="${escapeHTML(comp === '?' ? '' : comp)}" data-edit-item="${item.id}" data-edit-idx="${idx}" placeholder="Component name..." class="comp-edit-input px-2 py-1 text-xs rounded-lg bg-mom-bg border border-mom-accent text-white focus:outline-none w-36" />`;
+          }
+          const isUnknown = comp.trim() === '?' || comp.includes('?');
+          return `
+            <button type="button" onclick="startEditComponent('${item.id}', ${idx})" title="Click to edit component"
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs border transition-colors ${isUnknown ? 'bg-purple-500/15 border-purple-500/40 text-purple-300 hover:bg-purple-500/25' : 'bg-mom-bg/80 border-mom-border text-slate-200 hover:border-mom-accent/50'}">
+              ${renderItemIconHTML(comp, 'w-6 h-4')}
+              <span>${escapeHTML(comp)}</span>
+            </button>
+          `;
+        }).join('<span class="text-slate-600 text-xs font-bold">+</span>');
+
+        const isEditingNote = editingNoteId === item.id;
+        const noteHtml = isEditingNote
+          ? `<input type="text" value="${escapeHTML(item.note || '')}" data-note-item="${item.id}" class="note-edit-input w-full mt-2 px-2.5 py-1.5 text-xs rounded-lg bg-mom-bg border border-mom-accent text-white focus:outline-none" />`
+          : `<p onclick="startEditNote('${item.id}')" title="Click to edit note" class="text-xs text-slate-400 hover:text-slate-200 mt-2 cursor-pointer leading-relaxed">${item.note ? escapeHTML(item.note) : '<span class="italic text-slate-600">+ Add note...</span>'}</p>`;
+
+        return `
+          <div class="rounded-xl border border-mom-border bg-mom-surface hover:bg-mom-card/90 p-4 transition-all ${item.crafted ? 'crafted-card' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="toggleCrafted('${item.id}')"
+                        class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all ${item.crafted ? 'bg-mom-gold border-mom-gold text-mom-bg' : 'bg-mom-bg border-mom-border hover:border-mom-gold/60 text-transparent'}">
+                  <i class="fa-solid fa-check text-xs"></i>
+                </button>
+                ${renderItemIconHTML(item.name, 'w-11 h-8')}
+                <div class="min-w-0">
+                  <h3 class="text-sm font-semibold truncate ${item.crafted ? 'text-mom-goldLight line-through decoration-mom-gold/60' : 'text-white'}">${escapeHTML(item.name)}</h3>
+                </div>
+              </div>
+              ${item.custom ? `<button type="button" onclick="deleteCustomItem('${item.id}')" title="Delete custom recipe" class="text-slate-500 hover:text-red-400 text-xs p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+
+            ${comps ? `<div class="mt-3 flex flex-wrap items-center gap-1.5">${comps}</div>` : ''}
+            ${noteHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.comp-edit-input').forEach(inp => {
+        inp.focus();
+        inp.select();
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') saveEditedComponent(inp.dataset.editItem, Number(inp.dataset.editIdx), inp.value);
+          if (e.key === 'Escape') { editingComponent = null; render(); }
+        });
+        inp.addEventListener('blur', () => saveEditedComponent(inp.dataset.editItem, Number(inp.dataset.editIdx), inp.value));
+      });
+
+      document.querySelectorAll('.note-edit-input').forEach(inp => {
+        inp.focus();
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') saveEditedNote(inp.dataset.noteItem, inp.value);
+          if (e.key === 'Escape') { editingNoteId = null; render(); }
+        });
+        inp.addEventListener('blur', () => saveEditedNote(inp.dataset.noteItem, inp.value));
+      });
+    }
+
+    window.toggleCrafted = function(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.crafted = !item.crafted;
+      saveState();
+      render();
+    };
+
+    window.startEditComponent = function(itemId, compIdx) {
+      editingComponent = { itemId, compIdx };
+      render();
+    };
+
+    function saveEditedComponent(itemId, compIdx, val) {
+      const item = items.find(i => i.id === itemId);
+      if (item && item.components[compIdx] !== undefined) {
+        item.components[compIdx] = val.trim() || '?';
+        saveState();
+      }
+      editingComponent = null;
+      render();
+    }
+
+    window.startEditNote = function(itemId) {
+      editingNoteId = itemId;
+      render();
+    };
+
+    function saveEditedNote(itemId, val) {
+      const item = items.find(i => i.id === itemId);
+      if (item) {
+        item.note = val.trim();
+        saveState();
+      }
+      editingNoteId = null;
+      render();
+    }
+
+    window.deleteCustomItem = function(id) {
+      items = items.filter(i => i.id !== id);
+      saveState();
+      render();
+      showToast('Custom recipe removed');
+    };
+
+    function renderGalleryGrid() {
+      const q = (document.getElementById('gallery-search-input').value || '').trim().toLowerCase();
+      const names = new Set();
+      items.forEach(i => {
+        names.add(i.name);
+        (i.components || []).forEach(c => { if (c && c !== '?') names.add(c); });
+      });
+      const list = Array.from(names).sort().filter(n => !q || n.toLowerCase().includes(q));
+      document.getElementById('gallery-grid').innerHTML = list.map(name => {
+        const info = resolveIconInfo(name);
+        const src = info.urls[0] || info.fallback;
+        return `
+          <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-mom-bg border border-mom-border">
+            <img src="${src}" data-fallbacks="${info.urls.join('|')}" data-idx="0" data-fallback="${info.fallback}" onerror="handleItemIconError(this)" alt="${escapeHTML(name)}" class="w-11 h-8 rounded object-cover border border-mom-border shrink-0" />
+            <span class="text-xs font-medium text-slate-200 truncate">${escapeHTML(name)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Tracker Event Listeners
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      render();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      render();
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const active = b.dataset.filter === currentFilter;
+          b.classList.toggle('bg-mom-accent/20', active);
+          b.classList.toggle('border-mom-accent', active);
+          b.classList.toggle('text-blue-200', active);
+          b.classList.toggle('bg-mom-bg/60', !active);
+          b.classList.toggle('border-mom-border', !active);
+          b.classList.toggle('text-slate-300', !active);
+        });
+        render();
+      });
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      document.querySelector('[data-filter="all"]').click();
+    });
+
+    document.getElementById('toggle-icons-btn').addEventListener('click', () => {
+      showIcons = !showIcons;
+      try { localStorage.setItem(ICON_PREF_KEY, String(showIcons)); } catch (_) {}
+      syncIconToggleButton();
+      render();
+    });
+
+    const toggleModal = (el, open) => {
+      el.classList.toggle('hidden', !open);
+      el.classList.toggle('flex', open);
+    };
+
+    document.getElementById('open-add-modal-btn').addEventListener('click', () => toggleModal(addModal, true));
+    document.getElementById('close-add-modal').addEventListener('click', () => toggleModal(addModal, false));
+    document.getElementById('cancel-add-modal').addEventListener('click', () => toggleModal(addModal, false));
+    document.getElementById('add-recipe-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('new-item-name').value.trim();
+      if (!name) return;
+      const compsRaw = document.getElementById('new-item-components').value.trim();
+      const components = compsRaw ? compsRaw.split('+').map(s => s.trim()).filter(Boolean) : [];
+      const note = document.getElementById('new-item-note').value.trim();
+      items.unshift({ id: 'custom-' + Date.now(), name, components, note, crafted: false, custom: true });
+      saveState();
+      render();
+      e.target.reset();
+      toggleModal(addModal, false);
+      showToast(`Added "${name}"`);
+    });
+
+    document.getElementById('open-reset-modal-btn').addEventListener('click', () => toggleModal(resetModal, true));
+    document.getElementById('cancel-reset-modal').addEventListener('click', () => toggleModal(resetModal, false));
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      items.forEach(i => i.crafted = false);
+      saveState();
+      render();
+      toggleModal(resetModal, false);
+      showToast('Progress reset to 0');
+    });
+
+    document.getElementById('restore-defaults-btn').addEventListener('click', () => toggleModal(restoreModal, true));
+    document.getElementById('cancel-restore-modal').addEventListener('click', () => toggleModal(restoreModal, false));
+    document.getElementById('confirm-restore-btn').addEventListener('click', () => {
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS)).map(i => ({ ...i, crafted: false }));
+      saveState();
+      render();
+      toggleModal(restoreModal, false);
+      showToast('Default 31 recipes restored');
+    });
+
+    document.getElementById('open-gallery-modal-btn').addEventListener('click', () => {
+      renderGalleryGrid();
+      toggleModal(galleryModal, true);
+    });
+    document.getElementById('close-gallery-modal').addEventListener('click', () => toggleModal(galleryModal, false));
+    document.getElementById('gallery-search-input').addEventListener('input', renderGalleryGrid);
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const lines = items.map(i => `${i.crafted ? '[x]' : '[ ]'} ${i.name}${i.components.length ? ' = ' + i.components.join(' + ') : ''}`);
+      navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Recipe list copied to clipboard'));
+    });
+
+    // Global Keyboard Shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+          closeLightbox();
+        } else {
+          [addModal, resetModal, restoreModal, galleryModal].forEach(m => toggleModal(m, false));
+        }
+      }
+      if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+      }
+    });
+
+    // =========================================================================
+    // 6. INIT
+    // =========================================================================
+    loadState();
+    syncIconToggleButton();
+    syncRefExpand();
+    switchTab('heroes');
+    renderRankCharts();
+    renderHeroesGrid();
+    renderInlineHeroSheet();
+    renderStages();
+    render();
+    loadOpenDotaConstants();
+    loadOpenDotaHeroes();
+  </script>
+</body>
+</html>
