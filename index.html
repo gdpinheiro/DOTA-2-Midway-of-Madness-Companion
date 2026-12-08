@@ -263,9 +263,8 @@
         </div>
       </div>
 
-      <!-- Antique Tracker (Read-only checklist from Dota-2-Antique.html) -->
+      <!-- Antique Tracker (read-only checklist) -->
       <div class="space-y-5 pt-4 border-t border-mom-border/60">
-        <!-- Tracker Header & Progress -->
         <div class="bg-mom-surface border border-mom-border rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div class="space-y-1">
@@ -273,12 +272,8 @@
                 <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Antique Items Tracker</h2>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-mom-gold/15 text-mom-gold border border-mom-gold/30">Auto-saved</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-400">
-                Track all 31 crafted Midway of Madness antique relics and component recipes. Click any card or checkbox to toggle crafted status.
-              </p>
+              <p class="text-xs sm:text-sm text-slate-400">Track all 31 antique relics and their recipes. Click any card to toggle crafted status.</p>
             </div>
-
-            <!-- Progress Box -->
             <div class="bg-mom-bg/80 border border-mom-border rounded-xl p-3.5 lg:min-w-[260px] space-y-2">
               <div class="flex items-baseline justify-between">
                 <span class="text-xs font-medium text-slate-400">Relics Crafted</span>
@@ -292,81 +287,43 @@
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-500">
                 <span class="text-emerald-400/90 flex items-center gap-1"><i class="fa-solid fa-floppy-disk"></i> Saved locally</span>
-                <a href="https://www.reddit.com/r/DotA2/comments/1yble78/midway_of_madness_antique_items_megathread/"
-                   target="_blank" rel="noopener noreferrer"
-                   class="text-mom-accent hover:underline flex items-center gap-1">
-                  <i class="fa-brands fa-reddit-alien"></i> Megathread
-                </a>
+                <a href="https://www.reddit.com/r/DotA2/comments/1yble78/midway_of_madness_antique_items_megathread/" target="_blank" rel="noopener noreferrer" class="text-mom-accent hover:underline flex items-center gap-1"><i class="fa-brands fa-reddit-alien"></i> Megathread</a>
               </div>
             </div>
           </div>
-
-          <!-- Controls Bar -->
           <div class="pt-4 border-t border-mom-border/70 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-            <!-- Search -->
             <div class="relative flex-1 max-w-md">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-              <input type="text" id="search-input" placeholder="Search item, component, or effect..."
-                     class="w-full pl-9 pr-8 py-2 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-mom-accent transition-colors" />
-              <button id="clear-search-btn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
+              <input type="text" id="search-input" placeholder="Search item, component, or effect..." class="w-full pl-9 pr-8 py-2 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-mom-accent transition-colors" />
+              <button id="clear-search-btn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <!-- Filter Pills -->
             <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter items">
-              <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-mom-accent/20 border-mom-accent text-blue-200">
-                All <span id="badge-all" class="opacity-75">(31)</span>
-              </button>
-              <button data-filter="uncrafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">
-                Uncrafted <span id="badge-uncrafted" class="opacity-70">(31)</span>
-              </button>
-              <button data-filter="crafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">
-                Crafted <span id="badge-crafted" class="opacity-70">(0)</span>
-              </button>
+              <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-mom-accent/20 border-mom-accent text-blue-200">All <span id="badge-all" class="opacity-75">(31)</span></button>
+              <button data-filter="uncrafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">Uncrafted <span id="badge-uncrafted" class="opacity-70">(31)</span></button>
+              <button data-filter="crafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">Crafted <span id="badge-crafted" class="opacity-70">(0)</span></button>
             </div>
-
-            <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="toggle-icons-btn" type="button" aria-pressed="true"
-                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
-                <i id="toggle-icons-icon" class="fa-solid fa-image text-mom-accent"></i>
-                <span id="toggle-icons-label">Icons: On</span>
+              <button id="toggle-icons-btn" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
+                <i id="toggle-icons-icon" class="fa-solid fa-image text-mom-accent"></i><span id="toggle-icons-label">Icons: On</span>
               </button>
-              <button id="open-gallery-modal-btn" type="button"
-                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
-                <i class="fa-solid fa-border-all text-mom-gold"></i>
-                <span>Gallery</span>
+              <button id="open-gallery-modal-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-border-all text-mom-gold"></i><span>Gallery</span>
               </button>
-              <button id="open-reset-modal-btn" type="button"
-                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-red-950/50 text-slate-300 hover:text-red-300 border border-mom-border hover:border-red-800/70 transition-colors flex items-center gap-1.5">
-                <i class="fa-solid fa-rotate-left"></i>
-                <span>Reset Progress</span>
+              <button id="open-reset-modal-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-red-950/50 text-slate-300 hover:text-red-300 border border-mom-border hover:border-red-800/70 transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i><span>Reset Progress</span>
               </button>
             </div>
           </div>
         </div>
-
-        <!-- Checklist Grid -->
-        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Empty State -->
+        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         <div id="empty-state" class="hidden bg-mom-surface border border-mom-border rounded-2xl p-10 text-center">
           <p class="text-sm font-semibold text-slate-200 mb-1">No Antique Relics Found</p>
           <p class="text-xs text-slate-400 mb-4">No items matched your current search or filter.</p>
-          <button id="reset-filters-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-mom-accent/20 border border-mom-accent/50 text-blue-200 hover:bg-mom-accent/30">
-            Clear Filters &amp; Search
-          </button>
+          <button id="reset-filters-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-mom-accent/20 border border-mom-accent/50 text-blue-200 hover:bg-mom-accent/30">Clear Filters &amp; Search</button>
         </div>
-
-        <!-- Tracker Footer Utilities -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500">
           <span>Crafted progress is stored locally in your browser.</span>
-          <button id="export-json-btn" class="hover:text-mom-accent transition-colors flex items-center gap-1">
-            <i class="fa-solid fa-copy"></i> Copy Checklist
-          </button>
+          <button id="export-json-btn" class="hover:text-mom-accent transition-colors flex items-center gap-1"><i class="fa-solid fa-copy"></i> Copy Checklist</button>
         </div>
       </div>
     </section>
@@ -425,102 +382,47 @@
     <i class="fa-solid fa-arrow-up text-sm"></i>
   </button>
 
-  <!-- ==================== FULLSCREEN IMAGE LIGHTBOX (Zoom, Pan, Rotate, Thumbnails) ==================== -->
+  <!-- ==================== FULLSCREEN IMAGE LIGHTBOX ==================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex-col bg-black/95 backdrop-blur-sm select-none">
-    <!-- Top Bar -->
     <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 z-20 border-b border-white/10 bg-black/60">
       <div class="flex items-center gap-3 min-w-0">
         <span id="lightbox-counter" class="text-xs sm:text-sm font-medium text-slate-300 shrink-0"></span>
         <span id="lightbox-title" class="text-xs sm:text-sm font-semibold text-white truncate"></span>
       </div>
-
-      <!-- Viewer Controls -->
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="lightbox-zoom-out" type="button" title="Zoom Out (-)"
-                class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
-        </button>
-        <button id="lightbox-zoom-reset" type="button" title="Reset Zoom / Fit to Screen (0)"
-                class="px-2 h-8 rounded-lg hover:bg-white/15 text-slate-200 hover:text-white text-xs font-mono font-medium transition-colors min-w-[52px] text-center">
-          100%
-        </button>
-        <button id="lightbox-zoom-in" type="button" title="Zoom In (+)"
-                class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
-        </button>
-        <button id="lightbox-actual-size" type="button" title="Actual Size 1:1 (1)"
-                class="hidden sm:flex px-2 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white text-xs font-medium items-center justify-center transition-colors">
-          1:1
-        </button>
+        <button id="lightbox-zoom-out" type="button" title="Zoom Out (-)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-magnifying-glass-minus text-xs"></i></button>
+        <button id="lightbox-zoom-reset" type="button" title="Reset / Fit (0)" class="px-2 h-8 rounded-lg hover:bg-white/15 text-slate-200 hover:text-white text-xs font-mono font-medium transition-colors min-w-[52px] text-center">100%</button>
+        <button id="lightbox-zoom-in" type="button" title="Zoom In (+)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></button>
+        <button id="lightbox-actual-size" type="button" title="Actual Size (1)" class="hidden sm:flex px-2 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white text-xs font-medium items-center justify-center transition-colors">1:1</button>
         <span class="w-px h-4 bg-white/15 mx-0.5"></span>
-        <button id="lightbox-rotate" type="button" title="Rotate 90° (R)"
-                class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-rotate-right text-xs"></i>
-        </button>
-        <a id="lightbox-open-tab" href="#" target="_blank" rel="noopener noreferrer" title="Open image in new tab"
-           class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-        </a>
-        <a id="lightbox-download" href="#" download title="Download image"
-           class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-download text-xs"></i>
-        </a>
+        <button id="lightbox-rotate" type="button" title="Rotate 90° (R)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-rotate-right text-xs"></i></button>
+        <a id="lightbox-open-tab" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+        <a id="lightbox-download" href="#" download title="Download" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-download text-xs"></i></a>
         <span class="w-px h-4 bg-white/15 mx-0.5"></span>
-        <button id="lightbox-close" type="button" title="Close (Esc)"
-                class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-xmark text-base"></i>
-        </button>
+        <button id="lightbox-close" type="button" title="Close (Esc)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark text-base"></i></button>
       </div>
     </div>
-
-    <!-- Main Stage with Zoom/Pan & Side Navigation -->
     <div class="relative flex-1 flex items-center justify-center overflow-hidden">
-      <!-- Left Click Zone & Arrow -->
-      <button id="lightbox-prev" type="button" title="Previous (Left Arrow)"
-              class="absolute left-0 top-0 bottom-0 w-14 sm:w-20 z-20 flex items-center justify-start pl-3 sm:pl-5 text-white/60 hover:text-white group transition-colors focus:outline-none">
-        <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-arrow-left text-base"></i>
-        </span>
+      <button id="lightbox-prev" type="button" title="Previous (Left Arrow)" class="absolute left-0 top-0 bottom-0 w-14 sm:w-20 z-20 flex items-center justify-start pl-3 sm:pl-5 text-white/60 hover:text-white group transition-colors focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors"><i class="fa-solid fa-arrow-left text-base"></i></span>
       </button>
-
-      <!-- Interactive Viewport -->
       <div id="lightbox-viewport" class="w-full h-full flex items-center justify-center overflow-hidden touch-none cursor-zoom-in">
-        <img id="lightbox-img" src="" alt="" draggable="false"
-             class="max-w-[92vw] max-h-[78vh] object-contain rounded-lg shadow-2xl will-change-transform select-none"
-             style="transform-origin: center center;" />
+        <img id="lightbox-img" src="" alt="" draggable="false" class="max-w-[92vw] max-h-[78vh] object-contain rounded-lg shadow-2xl will-change-transform select-none" style="transform-origin:center center;" />
       </div>
-
-      <!-- Right Click Zone & Arrow -->
-      <button id="lightbox-next" type="button" title="Next (Right Arrow)"
-              class="absolute right-0 top-0 bottom-0 w-14 sm:w-20 z-20 flex items-center justify-end pr-3 sm:pr-5 text-white/60 hover:text-white group transition-colors focus:outline-none">
-        <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-arrow-right text-base"></i>
-        </span>
+      <button id="lightbox-next" type="button" title="Next (Right Arrow)" class="absolute right-0 top-0 bottom-0 w-14 sm:w-20 z-20 flex items-center justify-end pr-3 sm:pr-5 text-white/60 hover:text-white group transition-colors focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors"><i class="fa-solid fa-arrow-right text-base"></i></span>
       </button>
-
-      <!-- Subtle Hint Pill -->
       <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-white/10 text-[11px] text-slate-400">
-        <span>Scroll to zoom</span>
-        <span>•</span>
-        <span>Drag to pan</span>
-        <span>•</span>
-        <span>Double-click to toggle zoom</span>
+        <span>Scroll to zoom</span><span>•</span><span>Drag to pan</span><span>•</span><span>Double-click to toggle zoom</span>
       </div>
     </div>
-
-    <!-- Bottom Thumbnail Strip -->
-    <div id="lightbox-thumbs" class="px-4 py-3 border-t border-white/10 bg-black/70 flex items-center justify-center gap-2 overflow-x-auto z-20">
-      <!-- Populated by JS -->
-    </div>
+    <div id="lightbox-thumbs" class="px-4 py-3 border-t border-white/10 bg-black/70 flex items-center justify-center gap-2 overflow-x-auto z-20"></div>
   </div>
 
-  <!-- ==================== TRACKER MODALS & TOAST ==================== -->
   <div id="toast" class="fixed bottom-16 right-5 z-[70] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-mom-card border border-mom-accent/50 text-slate-100 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs sm:text-sm">
-    <i id="toast-icon" class="fa-solid fa-circle-check text-mom-accent"></i>
-    <span id="toast-msg">Saved!</span>
+    <i id="toast-icon" class="fa-solid fa-circle-check text-mom-accent"></i><span id="toast-msg">Saved!</span>
   </div>
 
-  <!-- Confirm Reset Progress Modal -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-mom-surface border border-red-800/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <h3 class="text-base font-bold text-slate-100 mb-2">Reset Checklist Progress?</h3>
@@ -532,18 +434,14 @@
     </div>
   </div>
 
-  <!-- Icon Gallery Modal -->
   <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-mom-surface border border-mom-border rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-mom-border bg-mom-bg/70">
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-book-open text-mom-gold"></i> Dota 2 Item Icon Gallery
-        </h2>
+        <h2 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book-open text-mom-gold"></i> Dota 2 Item Icon Gallery</h2>
         <button id="close-gallery-modal" type="button" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="px-5 py-3 border-b border-mom-border/70">
-        <input type="text" id="gallery-search-input" placeholder="Filter gallery by item name..."
-               class="w-full px-3.5 py-1.5 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
+        <input type="text" id="gallery-search-input" placeholder="Filter gallery by item name..." class="w-full px-3.5 py-1.5 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
       </div>
       <div id="gallery-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
     </div>
@@ -713,51 +611,29 @@
       syncRefExpand();
     });
 
-    // Lightbox with Scroll-to-Zoom, Drag-to-Pan, Pinch, Double-Click, Rotate & Thumbnails
+    // Lightbox: scroll-to-zoom, drag-to-pan, pinch, double-click, rotate, thumbnails
     const lbModal = document.getElementById('lightbox-modal');
     const lbViewport = document.getElementById('lightbox-viewport');
     const lbImg = document.getElementById('lightbox-img');
     const lbZoomLabel = document.getElementById('lightbox-zoom-reset');
-
-    let lbScale = 1;
-    let lbX = 0;
-    let lbY = 0;
-    let lbRotation = 0;
-    let lbDragging = false;
-    let lbDragStartX = 0;
-    let lbDragStartY = 0;
-    let lbStartX = 0;
-    let lbStartY = 0;
-    let lbDraggedDist = 0;
-    let lbPinchDist = 0;
-    let lbPinchStartScale = 1;
-
-    const LB_MIN_SCALE = 0.5;
-    const LB_MAX_SCALE = 6;
+    let lbScale = 1, lbX = 0, lbY = 0, lbRotation = 0;
+    let lbDragging = false, lbDragStartX = 0, lbDragStartY = 0, lbStartX = 0, lbStartY = 0, lbDraggedDist = 0;
+    let lbPinchDist = 0, lbPinchStartScale = 1;
+    const LB_MIN_SCALE = 0.5, LB_MAX_SCALE = 8;
 
     function applyLightboxTransform(animate = false) {
       lbImg.style.transition = animate ? 'transform 0.18s ease-out' : 'none';
       lbImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale}) rotate(${lbRotation}deg)`;
       lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`;
-      if (lbScale > 1.01) {
-        lbViewport.style.cursor = lbDragging ? 'grabbing' : 'grab';
-      } else {
-        lbViewport.style.cursor = 'zoom-in';
-      }
+      lbViewport.style.cursor = lbScale > 1.01 ? (lbDragging ? 'grabbing' : 'grab') : 'zoom-in';
     }
-
     function resetLightboxView(animate = false) {
-      lbScale = 1;
-      lbX = 0;
-      lbY = 0;
-      lbRotation = 0;
+      lbScale = 1; lbX = 0; lbY = 0; lbRotation = 0;
       applyLightboxTransform(animate);
     }
-
     function zoomLightboxTo(newScale, clientX = null, clientY = null, animate = false) {
       const clamped = Math.min(LB_MAX_SCALE, Math.max(LB_MIN_SCALE, newScale));
       if (Math.abs(clamped - lbScale) < 0.001) return;
-
       if (clientX !== null && clientY !== null) {
         const rect = lbViewport.getBoundingClientRect();
         const cx = clientX - (rect.left + rect.width / 2);
@@ -766,24 +642,16 @@
         lbX = cx - (cx - lbX) * ratio;
         lbY = cy - (cy - lbY) * ratio;
       }
-
       lbScale = clamped;
-      if (lbScale <= 1) {
-        lbX = 0;
-        lbY = 0;
-      }
+      if (lbScale <= 1) { lbX = 0; lbY = 0; }
       applyLightboxTransform(animate);
     }
-
     function zoomLightboxActualSize() {
       if (!lbImg.naturalWidth || !lbImg.clientWidth) return;
-      const actualScale = lbImg.naturalWidth / lbImg.clientWidth;
-      lbX = 0;
-      lbY = 0;
-      lbScale = Math.min(LB_MAX_SCALE, Math.max(1, actualScale));
+      lbX = 0; lbY = 0;
+      lbScale = Math.min(LB_MAX_SCALE, Math.max(1, lbImg.naturalWidth / lbImg.clientWidth));
       applyLightboxTransform(true);
     }
-
     function openLightbox(items, index = 0) {
       lightboxItems = items;
       lightboxIndex = index;
@@ -792,14 +660,12 @@
       lbModal.classList.add('flex');
       document.body.style.overflow = 'hidden';
     }
-
     function closeLightbox() {
       lbModal.classList.add('hidden');
       lbModal.classList.remove('flex');
       document.body.style.overflow = '';
       resetLightboxView(false);
     }
-
     function updateLightbox() {
       const item = lightboxItems[lightboxIndex];
       if (!item) return;
@@ -807,16 +673,12 @@
       lbImg.src = item.src;
       lbImg.alt = item.title || '';
       document.getElementById('lightbox-title').textContent = item.title || '';
-      document.getElementById('lightbox-counter').textContent = lightboxItems.length > 1
-        ? `${lightboxIndex + 1} / ${lightboxItems.length}`
-        : '';
+      document.getElementById('lightbox-counter').textContent = lightboxItems.length > 1 ? `${lightboxIndex + 1} / ${lightboxItems.length}` : '';
       document.getElementById('lightbox-open-tab').href = item.src;
       document.getElementById('lightbox-download').href = item.src;
-
       const multi = lightboxItems.length > 1;
       document.getElementById('lightbox-prev').classList.toggle('hidden', !multi);
       document.getElementById('lightbox-next').classList.toggle('hidden', !multi);
-
       const thumbsEl = document.getElementById('lightbox-thumbs');
       thumbsEl.classList.toggle('hidden', !multi);
       if (multi) {
@@ -824,98 +686,58 @@
           <button type="button" onclick="jumpLightbox(${i})"
                   class="shrink-0 w-16 h-11 rounded overflow-hidden border-2 transition-all ${i === lightboxIndex ? 'border-red-500 opacity-100 scale-105' : 'border-white/15 opacity-55 hover:opacity-90'}">
             <img src="${it.src}" alt="" class="w-full h-full object-cover" />
-          </button>
-        `).join('');
+          </button>`).join('');
       }
     }
+    window.jumpLightbox = function(idx) { lightboxIndex = idx; updateLightbox(); };
 
-    window.jumpLightbox = function(idx) {
-      lightboxIndex = idx;
-      updateLightbox();
-    };
-
-    // Wheel zoom centered on cursor
     lbViewport.addEventListener('wheel', e => {
       e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-      zoomLightboxTo(lbScale * factor, e.clientX, e.clientY, false);
+      zoomLightboxTo(lbScale * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX, e.clientY, false);
     }, { passive: false });
-
-    // Mouse drag to pan
     lbViewport.addEventListener('mousedown', e => {
       if (e.button !== 0) return;
       lbDragging = true;
-      lbDragStartX = e.clientX;
-      lbDragStartY = e.clientY;
-      lbStartX = lbX;
-      lbStartY = lbY;
-      lbDraggedDist = 0;
-      if (lbScale > 1.01) lbViewport.style.cursor = 'grabbing';
+      lbDragStartX = e.clientX; lbDragStartY = e.clientY;
+      lbStartX = lbX; lbStartY = lbY; lbDraggedDist = 0;
+      applyLightboxTransform(false);
     });
-
     window.addEventListener('mousemove', e => {
       if (!lbDragging) return;
-      const dx = e.clientX - lbDragStartX;
-      const dy = e.clientY - lbDragStartY;
+      const dx = e.clientX - lbDragStartX, dy = e.clientY - lbDragStartY;
       lbDraggedDist = Math.hypot(dx, dy);
-      if (lbScale > 1.01) {
-        lbX = lbStartX + dx;
-        lbY = lbStartY + dy;
-        applyLightboxTransform(false);
-      }
+      if (lbScale > 1.01) { lbX = lbStartX + dx; lbY = lbStartY + dy; applyLightboxTransform(false); }
     });
-
     window.addEventListener('mouseup', () => {
       if (!lbDragging) return;
       lbDragging = false;
       applyLightboxTransform(false);
     });
-
-    // Click backdrop to close (only when not zoomed and not dragged)
     lbViewport.addEventListener('click', e => {
       if (lbDraggedDist > 5) return;
-      if (e.target === lbViewport && lbScale <= 1.01) {
-        closeLightbox();
-      }
+      if (e.target === lbViewport && lbScale <= 1.01) closeLightbox();
     });
-
-    // Double-click image to toggle 2.5x zoom / fit
     lbViewport.addEventListener('dblclick', e => {
       e.preventDefault();
-      if (lbScale > 1.15) {
-        resetLightboxView(true);
-      } else {
-        zoomLightboxTo(2.5, e.clientX, e.clientY, true);
-      }
+      if (lbScale > 1.15) resetLightboxView(true);
+      else zoomLightboxTo(2.5, e.clientX, e.clientY, true);
     });
-
-    // Touch pinch-to-zoom & drag-to-pan
     lbViewport.addEventListener('touchstart', e => {
       if (e.touches.length === 2) {
-        lbPinchDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
+        lbPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
         lbPinchStartScale = lbScale;
       } else if (e.touches.length === 1 && lbScale > 1.01) {
         lbDragging = true;
-        lbDragStartX = e.touches[0].clientX;
-        lbDragStartY = e.touches[0].clientY;
-        lbStartX = lbX;
-        lbStartY = lbY;
+        lbDragStartX = e.touches[0].clientX; lbDragStartY = e.touches[0].clientY;
+        lbStartX = lbX; lbStartY = lbY;
       }
     }, { passive: true });
-
     lbViewport.addEventListener('touchmove', e => {
       if (e.touches.length === 2 && lbPinchDist > 0) {
         e.preventDefault();
-        const dist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-        zoomLightboxTo(lbPinchStartScale * (dist / lbPinchDist), midX, midY, false);
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        zoomLightboxTo(lbPinchStartScale * (dist / lbPinchDist),
+          (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2, false);
       } else if (e.touches.length === 1 && lbDragging && lbScale > 1.01) {
         e.preventDefault();
         lbX = lbStartX + (e.touches[0].clientX - lbDragStartX);
@@ -923,29 +745,19 @@
         applyLightboxTransform(false);
       }
     }, { passive: false });
+    lbViewport.addEventListener('touchend', () => { lbDragging = false; lbPinchDist = 0; });
 
-    lbViewport.addEventListener('touchend', () => {
-      lbDragging = false;
-      lbPinchDist = 0;
-    });
-
-    // Lightbox Toolbar Buttons
     document.getElementById('lightbox-zoom-in').addEventListener('click', () => zoomLightboxTo(lbScale * 1.3, null, null, true));
     document.getElementById('lightbox-zoom-out').addEventListener('click', () => zoomLightboxTo(lbScale / 1.3, null, null, true));
     document.getElementById('lightbox-zoom-reset').addEventListener('click', () => resetLightboxView(true));
     document.getElementById('lightbox-actual-size').addEventListener('click', zoomLightboxActualSize);
-    document.getElementById('lightbox-rotate').addEventListener('click', () => {
-      lbRotation = (lbRotation + 90) % 360;
-      applyLightboxTransform(true);
-    });
+    document.getElementById('lightbox-rotate').addEventListener('click', () => { lbRotation = (lbRotation + 90) % 360; applyLightboxTransform(true); });
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev').addEventListener('click', () => {
-      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-      updateLightbox();
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; updateLightbox();
     });
     document.getElementById('lightbox-next').addEventListener('click', () => {
-      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-      updateLightbox();
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; updateLightbox();
     });
 
     // =========================================================================
@@ -2097,41 +1909,25 @@
         const saved = localStorage.getItem(CRAFTED_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            craftedSet = new Set(parsed);
-          }
+          if (Array.isArray(parsed)) craftedSet = new Set(parsed);
         } else {
-          // Migrate crafted status from legacy v1 storage if present
           const legacy = localStorage.getItem('dota2_midway_companion_checklist_v1');
           if (legacy) {
-            const parsedLegacy = JSON.parse(legacy);
-            if (Array.isArray(parsedLegacy)) {
-              parsedLegacy.forEach(i => {
-                if (i && i.id && i.crafted) craftedSet.add(i.id);
-              });
-            }
+            const old = JSON.parse(legacy);
+            if (Array.isArray(old)) old.forEach(i => { if (i && i.id && i.crafted) craftedSet.add(i.id); });
           }
         }
       } catch (_) {}
-      items = DEFAULT_ITEMS.map(item => ({
-        ...item,
-        components: [...item.components],
-        crafted: craftedSet.has(item.id)
-      }));
+      items = DEFAULT_ITEMS.map(item => ({ ...item, components: [...item.components], crafted: craftedSet.has(item.id) }));
     }
 
     function saveState() {
-      try {
-        const craftedIds = items.filter(i => i.crafted).map(i => i.id);
-        localStorage.setItem(CRAFTED_STORAGE_KEY, JSON.stringify(craftedIds));
-      } catch (_) {}
+      try { localStorage.setItem(CRAFTED_STORAGE_KEY, JSON.stringify(items.filter(i => i.crafted).map(i => i.id))); } catch (_) {}
     }
 
     function syncIconToggleButton() {
-      const btn = document.getElementById('toggle-icons-btn');
-      const label = document.getElementById('toggle-icons-label');
-      btn.setAttribute('aria-pressed', String(showIcons));
-      label.textContent = showIcons ? 'Icons: On' : 'Icons: Off';
+      document.getElementById('toggle-icons-btn').setAttribute('aria-pressed', String(showIcons));
+      document.getElementById('toggle-icons-label').textContent = showIcons ? 'Icons: On' : 'Icons: Off';
     }
 
     let toastTimer;
@@ -2144,26 +1940,18 @@
     }
 
     function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function updateStats() {
       const total = items.length;
       const crafted = items.filter(i => i.crafted).length;
-      const uncrafted = total - crafted;
       const pct = total ? Math.round((crafted / total) * 100) : 0;
-
       progressCountEl.textContent = `${crafted} / ${total}`;
       progressPercentEl.textContent = `(${pct}%)`;
       progressBarEl.style.width = `${pct}%`;
-
       document.getElementById('badge-all').textContent = `(${total})`;
-      document.getElementById('badge-uncrafted').textContent = `(${uncrafted})`;
+      document.getElementById('badge-uncrafted').textContent = `(${total - crafted})`;
       document.getElementById('badge-crafted').textContent = `(${crafted})`;
     }
 
@@ -2172,10 +1960,7 @@
       return items.filter(item => {
         if (currentFilter === 'crafted' && !item.crafted) return false;
         if (currentFilter === 'uncrafted' && item.crafted) return false;
-        if (q) {
-          const hay = [item.name, ...(item.components || []), item.note || ''].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && ![item.name, ...(item.components || []), item.note || ''].join(' ').toLowerCase().includes(q)) return false;
         return true;
       });
     }
@@ -2183,7 +1968,6 @@
     function render() {
       updateStats();
       const filtered = getFilteredItems();
-
       if (filtered.length === 0) {
         itemsGrid.innerHTML = '';
         emptyState.classList.remove('hidden');
@@ -2194,54 +1978,42 @@
       itemsGrid.innerHTML = filtered.map(item => {
         const compPills = (item.components || []).map(comp => `
           <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs border bg-mom-bg/85 border-mom-border text-slate-200 font-medium">
-            ${renderItemIconHTML(comp, 'w-6 h-4')}
-            <span>${escapeHTML(comp)}</span>
-          </span>
-        `).join('<span class="text-slate-500 text-xs font-bold select-none">+</span>');
+            ${renderItemIconHTML(comp, 'w-6 h-4')}<span>${escapeHTML(comp)}</span>
+          </span>`).join('<span class="text-slate-500 text-xs font-bold select-none">+</span>');
 
         const recipeRow = compPills ? `
           <div class="mt-3 flex flex-wrap items-center gap-1.5">
             ${compPills}
             <span class="text-mom-gold/80 font-bold text-xs mx-0.5 select-none">=</span>
             <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-mom-gold/10 border border-mom-gold/30 text-xs font-semibold ${item.crafted ? 'text-mom-goldLight line-through opacity-80' : 'text-mom-goldLight'}">
-              ${renderItemIconHTML(item.name, 'w-6 h-4')}
-              <span>${escapeHTML(item.name)}</span>
+              ${renderItemIconHTML(item.name, 'w-6 h-4')}<span>${escapeHTML(item.name)}</span>
             </span>
-          </div>
-        ` : '';
+          </div>` : '';
 
         const noteHtml = item.note ? `
           <div class="mt-2.5 inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200/90 text-xs leading-relaxed">
-            <i class="fa-solid fa-circle-info text-amber-400 text-[11px] mt-0.5 shrink-0"></i>
-            <span>${escapeHTML(item.note)}</span>
-          </div>
-        ` : '';
+            <i class="fa-solid fa-circle-info text-amber-400 text-[11px] mt-0.5 shrink-0"></i><span>${escapeHTML(item.note)}</span>
+          </div>` : '';
 
         return `
           <article onclick="toggleCrafted('${item.id}')"
                    class="group rounded-xl border border-mom-border bg-mom-surface hover:bg-mom-card/90 hover:border-mom-gold/40 p-4 transition-all cursor-pointer select-none ${item.crafted ? 'crafted-card' : ''}">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <button type="button"
-                        role="checkbox"
-                        aria-checked="${item.crafted}"
+                <button type="button" role="checkbox" aria-checked="${item.crafted}"
                         aria-label="Mark ${escapeHTML(item.name)} as ${item.crafted ? 'uncrafted' : 'crafted'}"
                         onclick="event.stopPropagation(); toggleCrafted('${item.id}')"
                         class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all ${item.crafted ? 'bg-mom-gold border-mom-gold text-mom-bg' : 'bg-mom-bg border-mom-border group-hover:border-mom-gold/60 text-transparent'}">
                   <i class="fa-solid fa-check text-xs"></i>
                 </button>
                 ${renderItemIconHTML(item.name, 'w-11 h-8')}
-                <div class="min-w-0">
-                  <h3 class="text-sm font-semibold truncate ${item.crafted ? 'text-mom-goldLight line-through decoration-mom-gold/60' : 'text-white'}">${escapeHTML(item.name)}</h3>
-                </div>
+                <h3 class="text-sm font-semibold truncate ${item.crafted ? 'text-mom-goldLight line-through decoration-mom-gold/60' : 'text-white'}">${escapeHTML(item.name)}</h3>
               </div>
               ${item.crafted ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-mom-gold/15 text-mom-goldLight border border-mom-gold/30 shrink-0">Crafted</span>' : ''}
             </div>
-
             ${recipeRow}
             ${noteHtml}
-          </article>
-        `;
+          </article>`;
       }).join('');
     }
 
@@ -2256,10 +2028,7 @@
     function renderGalleryGrid() {
       const q = (document.getElementById('gallery-search-input').value || '').trim().toLowerCase();
       const names = new Set();
-      items.forEach(i => {
-        names.add(i.name);
-        (i.components || []).forEach(c => { if (c) names.add(c); });
-      });
+      items.forEach(i => { names.add(i.name); (i.components || []).forEach(c => { if (c) names.add(c); }); });
       const list = Array.from(names).sort().filter(n => !q || n.toLowerCase().includes(q));
       document.getElementById('gallery-grid').innerHTML = list.map(name => {
         const info = resolveIconInfo(name);
@@ -2268,20 +2037,17 @@
           <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-mom-bg border border-mom-border">
             <img src="${src}" data-fallbacks="${info.urls.join('|')}" data-idx="0" data-fallback="${info.fallback}" onerror="handleItemIconError(this)" alt="${escapeHTML(name)}" class="w-11 h-8 rounded object-cover border border-mom-border shrink-0" />
             <span class="text-xs font-medium text-slate-200 truncate">${escapeHTML(name)}</span>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    // Tracker Event Listeners
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value;
       clearSearchBtn.classList.toggle('hidden', !searchQuery);
       render();
     });
     clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
+      searchInput.value = ''; searchQuery = '';
       clearSearchBtn.classList.add('hidden');
       render();
     });
@@ -2303,8 +2069,7 @@
     });
 
     document.getElementById('reset-filters-btn').addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
+      searchInput.value = ''; searchQuery = '';
       clearSearchBtn.classList.add('hidden');
       document.querySelector('[data-filter="all"]').click();
     });
@@ -2331,42 +2096,30 @@
       showToast('Progress reset to 0');
     });
 
-    document.getElementById('open-gallery-modal-btn').addEventListener('click', () => {
-      renderGalleryGrid();
-      toggleModal(galleryModal, true);
-    });
+    document.getElementById('open-gallery-modal-btn').addEventListener('click', () => { renderGalleryGrid(); toggleModal(galleryModal, true); });
     document.getElementById('close-gallery-modal').addEventListener('click', () => toggleModal(galleryModal, false));
     document.getElementById('gallery-search-input').addEventListener('input', renderGalleryGrid);
 
     document.getElementById('export-json-btn').addEventListener('click', () => {
       const lines = items.map(i => `${i.crafted ? '[x]' : '[ ]'} ${i.name}${i.components.length ? ' = ' + i.components.join(' + ') : ''}`);
-      navigator.clipboard?.writeText(lines.join('
-')).then(() => showToast('Checklist copied to clipboard'));
+      navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Checklist copied to clipboard'));
     });
 
-    // Global Keyboard Shortcuts
     document.addEventListener('keydown', e => {
-      const lightboxOpen = !lbModal.classList.contains('hidden');
+      const open = !lbModal.classList.contains('hidden');
       if (e.key === 'Escape') {
-        if (lightboxOpen) {
-          closeLightbox();
-        } else {
-          [resetModal, galleryModal].forEach(m => toggleModal(m, false));
-        }
+        if (open) closeLightbox();
+        else [resetModal, galleryModal].forEach(m => toggleModal(m, false));
         return;
       }
-      if (lightboxOpen) {
-        if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
-        else if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
-        else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomLightboxTo(lbScale * 1.25, null, null, true); }
-        else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomLightboxTo(lbScale / 1.25, null, null, true); }
-        else if (e.key === '0') { e.preventDefault(); resetLightboxView(true); }
-        else if (e.key === '1') { e.preventDefault(); zoomLightboxActualSize(); }
-        else if (e.key === 'r' || e.key === 'R') {
-          lbRotation = (lbRotation + 90) % 360;
-          applyLightboxTransform(true);
-        }
-      }
+      if (!open) return;
+      if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+      else if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomLightboxTo(lbScale * 1.25, null, null, true); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomLightboxTo(lbScale / 1.25, null, null, true); }
+      else if (e.key === '0') { e.preventDefault(); resetLightboxView(true); }
+      else if (e.key === '1') { e.preventDefault(); zoomLightboxActualSize(); }
+      else if (e.key === 'r' || e.key === 'R') { lbRotation = (lbRotation + 90) % 360; applyLightboxTransform(true); }
     });
 
     // =========================================================================
