@@ -77,6 +77,61 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #3b4f7a;
     }
+
+    /* ANTIQUE TRACKER (AntiquesRoadshow2026) */
+    #antique-tracker-root{--at-card:#151e32;--at-card2:#1b2640;--at-line:#23304d;--at-txt:#e6ebf5;--at-dim:#94a3b8;--at-gold:#f2c14e;--at-ok:#4fd18b;--at-blue:#60a5fa;color:var(--at-txt)}
+    #antique-tracker-root .at-tag{font-size:11px;color:var(--at-gold);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+    #antique-tracker-root .at-rec{display:flex;gap:12px;flex-wrap:wrap}
+    #antique-tracker-root .at-hero{background:var(--at-card);border:1px solid var(--at-line);border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center;min-width:280px;flex:1 1 280px;cursor:pointer;transition:border-color .15s,background-color .15s}
+    #antique-tracker-root .at-hero:hover{border-color:#3b4f7a;background:var(--at-card2)}
+    #antique-tracker-root .at-hero.sel{border:2px solid var(--at-blue);box-shadow:0 0 0 1px var(--at-blue)}
+    #antique-tracker-root .at-hero img.hp{width:96px;height:54px;object-fit:cover;border-radius:6px;background:#000;flex-shrink:0}
+    #antique-tracker-root .at-hero .n{font-weight:700;font-size:15px}
+    #antique-tracker-root .at-hero .c{color:var(--at-gold);font-weight:700}
+    #antique-tracker-root .at-hero .ic{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+    #antique-tracker-root .at-hero .ic img{width:28px;height:21px;border-radius:3px}
+    #antique-tracker-root .at-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    #antique-tracker-root .at-bar button,#antique-tracker-root .at-bar input[type="search"],#antique-tracker-root .at-bar select,#antique-tracker-root .at-panel button{background:var(--at-card2);color:var(--at-txt);border:1px solid var(--at-line);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4}
+    #antique-tracker-root .at-bar button,#antique-tracker-root .at-panel button{cursor:pointer;transition:border-color .15s}
+    #antique-tracker-root .at-bar button:hover,#antique-tracker-root .at-panel button:hover{border-color:var(--at-gold)}
+    #antique-tracker-root .at-panel{background:var(--at-card);border:1px solid var(--at-blue);border-radius:12px;padding:14px}
+    #antique-tracker-root .at-comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+    #antique-tracker-root .at-comp{display:flex;gap:8px;align-items:center;background:var(--at-card2);border-radius:8px;padding:7px 8px;cursor:pointer;border:1px solid transparent}
+    #antique-tracker-root .at-comp:hover{border-color:var(--at-line)}
+    #antique-tracker-root .at-comp.have{outline:1px solid var(--at-ok);opacity:.75}
+    #antique-tracker-root .at-comp img{width:44px;height:33px;border-radius:4px;flex-shrink:0}
+    #antique-tracker-root .at-a{color:var(--at-gold)}
+    #antique-tracker-root .at-mini-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}
+    #antique-tracker-root img.at-mini{width:30px;height:22px;border-radius:3px}
+    #antique-tracker-root .at-pri{display:flex;flex-direction:column;align-items:center}
+    #antique-tracker-root .at-pri img{width:44px;height:33px;border-radius:4px}
+    #antique-tracker-root .at-pri small{color:var(--at-dim);font-size:10px}
+    #antique-tracker-root .at-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;align-items:start}
+    @media (max-width:480px){#antique-tracker-root .at-list{grid-template-columns:1fr}}
+    #antique-tracker-root .at-card{background:var(--at-card);border:1px solid var(--at-line);border-radius:12px;overflow:hidden}
+    #antique-tracker-root .at-card.done{opacity:.55}
+    #antique-tracker-root .at-card.done .nm{text-decoration:line-through}
+    #antique-tracker-root .at-head{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}
+    #antique-tracker-root .at-head img{width:48px;height:36px;border-radius:4px;flex-shrink:0}
+    #antique-tracker-root .at-head .nm{font-weight:700;font-size:14px}
+    #antique-tracker-root .at-head .meta{color:var(--at-dim);font-size:12px}
+    #antique-tracker-root .at-head input[type="checkbox"]{width:20px;height:20px;accent-color:var(--at-ok);cursor:pointer}
+    #antique-tracker-root .at-sp{flex:1}
+    #antique-tracker-root .at-body{display:none;padding:0 12px 12px;border-top:1px solid var(--at-line)}
+    #antique-tracker-root .at-card.open .at-body{display:block}
+    #antique-tracker-root h3{margin:12px 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--at-dim)}
+    #antique-tracker-root ul.at-tree{list-style:none;margin:0;padding-left:18px;border-left:1px solid var(--at-line)}
+    #antique-tracker-root ul.at-tree.root{padding-left:0;border:0}
+    #antique-tracker-root .at-node{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13px}
+    #antique-tracker-root .at-node img{width:30px;height:22px;border-radius:3px}
+    #antique-tracker-root .at-node.ok{color:var(--at-ok)}
+    #antique-tracker-root .at-cost{color:var(--at-dim);font-size:12px}
+    #antique-tracker-root .at-or{color:var(--at-dim);font-size:11px;margin:6px 0 2px;text-transform:uppercase}
+    #antique-tracker-root .at-chips{display:flex;flex-wrap:wrap;gap:6px}
+    #antique-tracker-root .at-chip{display:flex;align-items:center;gap:6px;background:var(--at-card2);border-radius:6px;padding:3px 8px 3px 3px;font-size:12px}
+    #antique-tracker-root .at-chip img{width:44px;height:25px;border-radius:3px;object-fit:cover}
+    #antique-tracker-root .at-chip small{color:var(--at-dim)}
+
   </style>
 </head>
 <body class="antialiased selection:bg-mom-accent/30 selection:text-white">
@@ -263,68 +318,35 @@
         </div>
       </div>
 
-      <!-- Antique Tracker (read-only checklist) -->
-      <div class="space-y-5 pt-4 border-t border-mom-border/60">
-        <div class="bg-mom-surface border border-mom-border rounded-2xl p-5 sm:p-6 space-y-5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Antique Items Tracker</h2>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-mom-gold/15 text-mom-gold border border-mom-gold/30">Auto-saved</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-400">Track all 31 antique relics and their recipes. Click any card to toggle crafted status.</p>
+      <!-- Antique Tracker (AntiquesRoadshow2026) -->
+      <div id="antique-tracker-root" class="space-y-4 pt-4 border-t border-mom-border/60">
+        <div class="bg-mom-surface border border-mom-border rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Midway of Madness &middot; Antique Tracker</h2>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5" id="at-prog"></div>
             </div>
-            <div class="bg-mom-bg/80 border border-mom-border rounded-xl p-3.5 lg:min-w-[260px] space-y-2">
-              <div class="flex items-baseline justify-between">
-                <span class="text-xs font-medium text-slate-400">Relics Crafted</span>
-                <div>
-                  <span id="progress-count" class="text-lg font-bold text-mom-goldLight">0 / 31</span>
-                  <span id="progress-percent" class="text-xs text-slate-400 ml-1">(0%)</span>
-                </div>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-600 to-mom-goldLight transition-all duration-300" style="width:0%"></div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span class="text-emerald-400/90 flex items-center gap-1"><i class="fa-solid fa-floppy-disk"></i> Saved locally</span>
-                <a href="https://www.reddit.com/r/DotA2/comments/1yble78/midway_of_madness_antique_items_megathread/" target="_blank" rel="noopener noreferrer" class="text-mom-accent hover:underline flex items-center gap-1"><i class="fa-brands fa-reddit-alien"></i> Megathread</a>
-              </div>
+            <div class="text-xs text-slate-400">
+              Data from <a href="https://www.youtube.com/watch?v=CyHEiwndAuc" target="_blank" rel="noopener noreferrer" class="text-mom-accent hover:underline">The Wonder Cow's analysis</a>
             </div>
           </div>
-          <div class="pt-4 border-t border-mom-border/70 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-            <div class="relative flex-1 max-w-md">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-              <input type="text" id="search-input" placeholder="Search item, component, or effect..." class="w-full pl-9 pr-8 py-2 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-mom-accent transition-colors" />
-              <button id="clear-search-btn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter items">
-              <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border transition-all bg-mom-accent/20 border-mom-accent text-blue-200">All <span id="badge-all" class="opacity-75">(31)</span></button>
-              <button data-filter="uncrafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">Uncrafted <span id="badge-uncrafted" class="opacity-70">(31)</span></button>
-              <button data-filter="crafted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-mom-border bg-mom-bg/60 text-slate-300 hover:border-slate-500 transition-all">Crafted <span id="badge-crafted" class="opacity-70">(0)</span></button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="toggle-icons-btn" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
-                <i id="toggle-icons-icon" class="fa-solid fa-image text-mom-accent"></i><span id="toggle-icons-label">Icons: On</span>
-              </button>
-              <button id="open-gallery-modal-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-mom-cardHover text-slate-200 border border-mom-border transition-colors flex items-center gap-1.5">
-                <i class="fa-solid fa-border-all text-mom-gold"></i><span>Gallery</span>
-              </button>
-              <button id="open-reset-modal-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-mom-bg hover:bg-red-950/50 text-slate-300 hover:text-red-300 border border-mom-border hover:border-red-800/70 transition-colors flex items-center gap-1.5">
-                <i class="fa-solid fa-rotate-left"></i><span>Reset Progress</span>
-              </button>
-            </div>
+          <div class="space-y-2">
+            <div class="at-tag">Next hero to play</div>
+            <div class="at-rec" id="at-rec"></div>
+          </div>
+          <div class="at-bar pt-2 border-t border-mom-border/70">
+            <input type="search" id="at-q" placeholder="Filter antiques / heroes..." class="flex-1 min-w-[200px]" />
+            <select id="at-hsel"><option value="">Select a hero...</option></select>
+            <button id="at-hide" type="button">Hide purchased</button>
+            <button id="at-all" type="button">Expand all</button>
+            <button id="at-exp" type="button">Export</button>
+            <button id="at-imp" type="button">Import</button>
+            <button id="at-rst" type="button">Reset</button>
+            <button id="at-rsth" type="button">Clear owned components</button>
           </div>
         </div>
-        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-        <div id="empty-state" class="hidden bg-mom-surface border border-mom-border rounded-2xl p-10 text-center">
-          <p class="text-sm font-semibold text-slate-200 mb-1">No Antique Relics Found</p>
-          <p class="text-xs text-slate-400 mb-4">No items matched your current search or filter.</p>
-          <button id="reset-filters-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-mom-accent/20 border border-mom-accent/50 text-blue-200 hover:bg-mom-accent/30">Clear Filters &amp; Search</button>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500">
-          <span>Crafted progress is stored locally in your browser.</span>
-          <button id="export-json-btn" class="hover:text-mom-accent transition-colors flex items-center gap-1"><i class="fa-solid fa-copy"></i> Copy Checklist</button>
-        </div>
+        <div id="at-panel"></div>
+        <div id="at-list" class="at-list"></div>
       </div>
     </section>
 
@@ -362,6 +384,14 @@
            class="inline-flex items-center gap-1.5 text-slate-200 hover:text-red-400 font-medium transition-colors">
           <i class="fa-brands fa-youtube text-red-500 text-sm"></i>
           <span>@thewondercow</span>
+        </a>
+        <span class="text-slate-600">&bull;</span>
+        <span>Antique tracker by</span>
+        <a href="https://github.com/ScriptsBits/AntiquesRoadshow2026"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-slate-200 hover:text-mom-accent font-medium transition-colors">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span>ScriptsBits/AntiquesRoadshow2026</span>
         </a>
       </div>
 
@@ -423,30 +453,7 @@
     <i id="toast-icon" class="fa-solid fa-circle-check text-mom-accent"></i><span id="toast-msg">Saved!</span>
   </div>
 
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-mom-surface border border-red-800/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="text-base font-bold text-slate-100 mb-2">Reset Checklist Progress?</h3>
-      <p class="text-xs sm:text-sm text-slate-300 mb-5">This unchecks all crafted items back to 0.</p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="cancel-reset-modal" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-mom-bg border border-mom-border text-slate-300">Cancel</button>
-        <button id="confirm-reset-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-700 hover:bg-red-600 text-white">Uncheck All</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-mom-surface border border-mom-border rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-mom-border bg-mom-bg/70">
-        <h2 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book-open text-mom-gold"></i> Dota 2 Item Icon Gallery</h2>
-        <button id="close-gallery-modal" type="button" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="px-5 py-3 border-b border-mom-border/70">
-        <input type="text" id="gallery-search-input" placeholder="Filter gallery by item name..." class="w-full px-3.5 py-1.5 bg-mom-bg border border-mom-border rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mom-accent" />
-      </div>
-      <div id="gallery-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-    </div>
-  </div>
-
+  <script src="data.js"></script>
   <script>
     // =========================================================================
     // 1. STATIC DATA: HEROES, RANK CHARTS, STAGES
@@ -1034,1107 +1041,227 @@
     });
 
     // =========================================================================
-    // 5. ANTIQUE TRACKER (Transposed from Dota-2-Antique.html)
+    // 5. SHARED HELPERS & ANTIQUE TRACKER (AntiquesRoadshow2026)
     // =========================================================================
-    const DEFAULT_ITEMS = [
-      {
-        id: 'book-of-the-dead',
-        name: 'Book of the Dead',
-        components: ['Necronomicon 3'],
-        note: 'Summons 2 warriors and 2 archers for 65s.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'devils-will',
-        name: "Devil's Will",
-        components: ['Dagon 5'],
-        note: 'The blast deals 900 magic damage. Killing captains with it makes it stronger.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'spell-prism',
-        name: 'Spell Prism',
-        components: ['Quickening Charm', 'Ultimate Orb'],
-        note: '-20% spell and item cooldowns. Stacks with Octarine Core.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'timeless-relic',
-        name: 'Timeless Relic',
-        components: ["Fairy's Trinket", 'Mystic Staff'],
-        note: '+15% spell damage and duration of your debuffs.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'telescope',
-        name: 'Telescope',
-        components: ['Keen Optic', 'Aether Lens', 'Ultimate Orb'],
-        note: 'Aura: +150 cast range for allies and +150 attack range for ranged allies.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'wand-of-the-brine',
-        name: 'Wand of the Brine',
-        components: ['Mystic Staff', 'Kaya'],
-        note: 'An ally is invulnerable for 3s and restores 130 health per second.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'force-boots',
-        name: 'Force Boots',
-        components: ['Boots of Speed', 'Force Staff', 'Aether Lens'],
-        note: 'Pushes the target 750 units. When used on an ally, also dispels effects.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'trickster-cloak',
-        name: 'Trickster Cloak',
-        components: ['Solar Crest', 'Glimmer Cape'],
-        note: 'You and an ally get invisibility and a 550-damage barrier.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'ballista',
-        name: 'Ballista',
-        components: ['Enchanted Quiver', 'Dragon Lance'],
-        note: "A strike that can't miss, once every 4s: +250 magic damage.",
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'khanda',
-        name: 'Khanda',
-        components: ['Phylactery', 'Crystalys'],
-        note: 'Once every 8s, a single-target spell deals an extra 150 + 60% of attack damage.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'paladin-sword',
-        name: 'Paladin Sword',
-        components: ['Sange', 'Vampire Fangs'],
-        note: 'Lifesteal: 20% from attacks and 10% from spells.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'penta-edged-sword',
-        name: 'Penta-Edged Sword',
-        components: ['Broom Handle', 'Broadsword', 'Sacred Relic'],
-        note: "Once every 5s, a 185% crit. Slows the target's movement and attacks for 3s.",
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'princes-knife',
-        name: "Prince's Knife",
-        components: ['Falcon Blade', 'Mage Slayer'],
-        note: 'Once every 10s, an attack turns the enemy into a critter for 1.5s.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'slippers-of-the-abyss',
-        name: 'Slippers of the Abyss',
-        components: ['Phase Boots', 'Mask of Madness', 'Talisman of Evasion'],
-        note: 'For 4s, grants +110 attack speed and lets you pass through enemies.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'watchers-gaze',
-        name: "Watcher's Gaze",
-        components: ['Desolator', 'Helm of Iron Will'],
-        note: 'Enemies in front of you turn to stone for 4s and take 25% more physical damage.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'havoc-hammer',
-        name: 'Havoc Hammer',
-        components: ['Reaver', 'Chasm Stone', 'Mithril Hammer'],
-        note: 'Pulls enemies in and slows them by 55% for 3s. Damage scales with strength.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'elven-tunic',
-        name: 'Elven Tunic',
-        components: ['Pelt of the Old Wolf', 'Hyperstone', 'Talisman of Evasion'],
-        note: '30% evasion, +60 attack speed, +6 armor and +30 movement speed.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'giants-ring',
-        name: "Giant's Ring",
-        components: ['Ring of Health', 'Reaver', 'Ogre Axe'],
-        note: 'You can walk through enemies. Those under your feet take magic damage equal to your strength every second.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'minotaur-horn',
-        name: 'Minotaur Horn',
-        components: ['Sange', 'Vanguard', 'Wind Lace'],
-        note: 'A charge stuns the target for 1.5s. Debuff immunity lasts another 3s after the charge.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'vambrace',
-        name: 'Vambrace',
-        components: ['2 × Bracer / Null Talisman / Wraith Band'],
-        note: 'Switch attributes: +15 to the selected one, +10 to the others.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'treads-of-ermacor',
-        name: 'Treads of Ermacor',
-        components: ['Power Treads', 'Vambrace'],
-        note: '+30 to the selected attribute, +12 to the others. +70 movement speed.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'trident',
-        name: 'Trident',
-        components: ['Kaya', 'Sange', 'Yasha'],
-        note: '+30 to all attributes, damage and attack speed. A ready-made pair of the blades plus the third also works.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'grove-bow',
-        name: 'Grove Bow',
-        components: ['Blitz Knuckles', 'Band of Elvenskin', "Sage's Mask"],
-        note: "Attacks reduce the target's magic resistance by 20% for 6s.",
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'imp-claw',
-        name: 'Imp Claw',
-        components: ['Claymore', 'Blades of Attack'],
-        note: '+45 damage. Once every 5s, your next attack deals 185% damage.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'enchanted-quiver',
-        name: 'Enchanted Quiver',
-        components: ['Broadsword', 'Staff of Wizardry'],
-        note: "For Ballista. Once every 4s, a strike that can't miss deals an extra 275 magic damage.",
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'pelt-of-the-old-wolf',
-        name: 'Pelt of the Old Wolf',
-        components: ['Wind Lace', 'Ring of Protection', 'Talisman of Evasion'],
-        note: 'For Elven Tunic. +4 armor, +25 movement speed and 16% evasion.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'broom-handle',
-        name: 'Broom Handle',
-        components: ['Ring of Protection', 'Quelling Blade'],
-        note: 'For Penta-Edged Sword. Grants damage, armor and melee attack range.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'vampire-fangs',
-        name: 'Vampire Fangs',
-        components: ['Morbid Mask', 'Voodoo Mask'],
-        note: 'For Paladin Sword. Heals you from attack and spell damage.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'fairys-trinket',
-        name: "Fairy's Trinket",
-        components: ['Fluffy Hat', 'Mantle of Intelligence'],
-        note: 'For Timeless Relic. +5% spell damage and -5% mana cost.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'quickening-charm',
-        name: 'Quickening Charm',
-        components: ['Perseverance'],
-        note: 'For Spell Prism. Reduces spell and item cooldowns by 12%.',
-        crafted: false,
-        custom: false
-      },
-      {
-        id: 'keen-optic',
-        name: 'Keen Optic',
-        components: ["Sage's Mask", 'Mantle of Intelligence'],
-        note: 'For Telescope. +85 cast range, +5 intelligence and +1.4 mana per second.',
-        crafted: false,
-        custom: false
-      }
-    ];
-
-    const openDotaIconIndex = Object.create(null);
-
     function dedupeUrls(list) {
       const seen = new Set();
       const out = [];
       for (const u of list) {
-        if (u && !seen.has(u)) {
-          seen.add(u);
-          out.push(u);
-        }
+        if (u && !seen.has(u)) { seen.add(u); out.push(u); }
       }
       return out;
     }
 
-    function buildIconUrls(steamSlugs = [], liquipediaFiles = []) {
-      const urls = [];
-      steamSlugs.forEach(s => {
-        if (!s) return;
-        STEAM_CDN_HOSTS.forEach(host => {
-          urls.push(`${host}/apps/dota2/images/dota_react/items/${s}.png`);
-        });
-        urls.push(`${STEAM_LEGACY_ITEM_CDN}/${s}_lg.png`);
-      });
-      liquipediaFiles.forEach(f => {
-        if (f) urls.push(`${LIQUIPEDIA_FILE_CDN}/${encodeURIComponent(f)}`);
-      });
-      return dedupeUrls(urls);
-    }
-
-    function normalizeIconKey(name) {
-      return String(name || '').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
-    }
-
-    function indexOpenDotaItems(data) {
-      if (!data || typeof data !== 'object') return 0;
-      let count = 0;
-      Object.entries(data).forEach(([internalKey, item]) => {
-        if (!item || !item.img) return;
-        const imgPath = String(item.img).startsWith('/') ? item.img : `/${item.img}`;
-        const candidateUrls = STEAM_CDN_HOSTS.map(host => `${host}${imgPath}`);
-        const keysToRegister = new Set();
-        keysToRegister.add(normalizeIconKey(internalKey));
-        keysToRegister.add(normalizeIconKey(internalKey.replace(/_/g, ' ')));
-        if (item.dname) keysToRegister.add(normalizeIconKey(item.dname));
-        keysToRegister.forEach(k => {
-          if (k && !openDotaIconIndex[k]) {
-            openDotaIconIndex[k] = candidateUrls;
-            count++;
-          }
-        });
-      });
-      return count;
-    }
-
-    async function loadOpenDotaConstants() {
-      try {
-        const cachedRaw = localStorage.getItem(OPENDOTA_CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (cached && cached.ts && (Date.now() - cached.ts < OPENDOTA_CACHE_TTL_MS) && cached.data) {
-            if (indexOpenDotaItems(cached.data) > 0) {
-              render();
-              if (!galleryModal.classList.contains('hidden')) renderGalleryGrid();
-            }
-            return;
-          }
-        }
-      } catch (_) {}
-      try {
-        const res = await fetch(OPENDOTA_ITEMS_API, { mode: 'cors' });
-        if (!res.ok) return;
-        const data = await res.json();
-        try { localStorage.setItem(OPENDOTA_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
-        if (indexOpenDotaItems(data) > 0) {
-          render();
-          if (!galleryModal.classList.contains('hidden')) renderGalleryGrid();
-        }
-      } catch (_) {}
-    }
-
-    const LIQUIPEDIA_ICON_MAP = {
-      "devil's will": {
-        wikiSlug: 'Dagon',
-        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png', 'Dagon_icon.png']),
-        accent: 'from-rose-600 to-amber-500'
-      },
-      'wand of the brine': {
-        wikiSlug: 'Wand_of_the_Brine',
-        urls: buildIconUrls(['wand_of_the_brine'], ['Wand_of_the_Brine_icon.png']),
-        accent: 'from-purple-500 to-indigo-700'
-      },
-      'trickster cloak': {
-        wikiSlug: 'Trickster_Cloak',
-        urls: buildIconUrls(['trickster_cloak'], ['Trickster_Cloak_icon.png']),
-        accent: 'from-emerald-500 to-teal-700'
-      },
-      'paladin sword': {
-        wikiSlug: 'Paladin_Sword',
-        urls: buildIconUrls(['paladin_sword'], ['Paladin_Sword_icon.png']),
-        accent: 'from-lime-500 to-green-700'
-      },
-      'penta-edged sword': {
-        wikiSlug: 'Penta-Edged_Sword',
-        urls: buildIconUrls(['penta_edged_sword'], ['Penta-Edged_Sword_icon.png']),
-        accent: 'from-red-600 to-rose-800'
-      },
-      'grove bow': {
-        wikiSlug: 'Grove_Bow',
-        urls: buildIconUrls(['grove_bow'], ['Grove_Bow_icon.png']),
-        accent: 'from-emerald-500 to-green-700'
-      },
-      'imp claw': {
-        wikiSlug: 'Imp_Claw',
-        urls: buildIconUrls(['imp_claw'], ['Imp_Claw_icon.png']),
-        accent: 'from-purple-600 to-violet-800'
-      },
-      'pelt of the old wolf': {
-        wikiSlug: 'Pelt_of_the_Old_Wolf',
-        urls: buildIconUrls(['pelt_of_the_old_wolf'], ['Pelt_of_the_Old_Wolf_icon.png']),
-        accent: 'from-emerald-600 to-slate-700'
-      },
-      'boots of speed': {
-        wikiSlug: 'Boots_of_Speed',
-        urls: buildIconUrls(['boots'], ['Boots_of_Speed_icon.png']),
-        accent: 'from-amber-700 to-stone-700'
-      },
-      'solar crest': {
-        wikiSlug: 'Solar_Crest',
-        urls: buildIconUrls(['solar_crest'], ['Solar_Crest_icon.png']),
-        accent: 'from-amber-500 to-orange-700'
-      },
-      'glimmer cape': {
-        wikiSlug: 'Glimmer_Cape',
-        urls: buildIconUrls(['glimmer_cape'], ['Glimmer_Cape_icon.png']),
-        accent: 'from-blue-500 to-indigo-700'
-      },
-      'mage slayer': {
-        wikiSlug: 'Mage_Slayer',
-        urls: buildIconUrls(['mage_slayer'], ['Mage_Slayer_icon.png']),
-        accent: 'from-purple-500 to-indigo-700'
-      },
-      'phase boots': {
-        wikiSlug: 'Phase_Boots',
-        urls: buildIconUrls(['phase_boots'], ['Phase_Boots_icon.png']),
-        accent: 'from-purple-600 to-indigo-800'
-      },
-      'mask of madness': {
-        wikiSlug: 'Mask_of_Madness',
-        urls: buildIconUrls(['mask_of_madness'], ['Mask_of_Madness_icon.png']),
-        accent: 'from-red-600 to-rose-800'
-      },
-      'staff of wizardry': {
-        wikiSlug: 'Staff_of_Wizardry',
-        urls: buildIconUrls(['staff_of_wizardry'], ['Staff_of_Wizardry_icon.png']),
-        accent: 'from-sky-500 to-blue-700'
-      },
-      'ring of protection': {
-        wikiSlug: 'Ring_of_Protection',
-        urls: buildIconUrls(['ring_of_protection'], ['Ring_of_Protection_icon.png']),
-        accent: 'from-slate-400 to-slate-600'
-      },
-      'quelling blade': {
-        wikiSlug: 'Quelling_Blade',
-        urls: buildIconUrls(['quelling_blade'], ['Quelling_Blade_icon.png']),
-        accent: 'from-stone-500 to-amber-700'
-      },
-      'morbid mask': {
-        wikiSlug: 'Morbid_Mask',
-        urls: buildIconUrls(['lifesteal'], ['Morbid_Mask_icon.png']),
-        accent: 'from-red-600 to-stone-700'
-      },
-      'voodoo mask': {
-        wikiSlug: 'Voodoo_Mask',
-        urls: buildIconUrls(['voodoo_mask'], ['Voodoo_Mask_icon.png']),
-        accent: 'from-purple-500 to-fuchsia-700'
-      },
-      'fluffy hat': {
-        wikiSlug: 'Fluffy_Hat',
-        urls: buildIconUrls(['fluffy_hat'], ['Fluffy_Hat_icon.png']),
-        accent: 'from-rose-400 to-pink-600'
-      },
-      'mantle of intelligence': {
-        wikiSlug: 'Mantle_of_Intelligence',
-        urls: buildIconUrls(['mantle'], ['Mantle_of_Intelligence_icon.png']),
-        accent: 'from-sky-500 to-blue-700'
-      },
-      'perseverance': {
-        wikiSlug: 'Perseverance',
-        urls: buildIconUrls(['pers'], ['Perseverance_icon.png']),
-        accent: 'from-rose-500 to-amber-600'
-      },
-      "sage's mask": {
-        wikiSlug: "Sage's_Mask",
-        urls: buildIconUrls(['sobi_mask'], ["Sage's_Mask_icon.png"]),
-        accent: 'from-indigo-500 to-purple-700'
-      },
-      'power treads': {
-        wikiSlug: 'Power_Treads',
-        urls: buildIconUrls(['power_treads'], ['Power_Treads_icon.png']),
-        accent: 'from-amber-600 to-stone-700'
-      },
-      'blitz knuckles': {
-        wikiSlug: 'Blitz_Knuckles',
-        urls: buildIconUrls(['blitz_knuckles'], ['Blitz_Knuckles_icon.png']),
-        accent: 'from-emerald-500 to-green-700'
-      },
-      'band of elvenskin': {
-        wikiSlug: 'Band_of_Elvenskin',
-        urls: buildIconUrls(['boots_of_elves'], ['Band_of_Elvenskin_icon.png']),
-        accent: 'from-lime-500 to-emerald-700'
-      },
-      'claymore': {
-        wikiSlug: 'Claymore',
-        urls: buildIconUrls(['claymore'], ['Claymore_icon.png']),
-        accent: 'from-slate-400 to-slate-700'
-      },
-      'blades of attack': {
-        wikiSlug: 'Blades_of_Attack',
-        urls: buildIconUrls(['blades_of_attack'], ['Blades_of_Attack_icon.png']),
-        accent: 'from-amber-500 to-stone-700'
-      },
-      '2 × bracer / null talisman / wraith band': {
-        wikiSlug: 'Bracer',
-        urls: buildIconUrls(['bracer', 'null_talisman', 'wraith_band'], ['Bracer_icon.png']),
-        accent: 'from-amber-600 to-red-700'
-      },
-      // Antique / Result Items
-      'trident': {
-        wikiSlug: 'Trident',
-        urls: buildIconUrls(['trident'], ['Trident_icon.png']),
-        accent: 'from-cyan-500 to-indigo-600'
-      },
-      'dagon 6': {
-        wikiSlug: 'Dagon',
-        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png', 'Dagon_icon.png']),
-        accent: 'from-rose-600 to-amber-500'
-      },
-      'timeless relic': {
-        wikiSlug: 'Timeless_Relic',
-        urls: buildIconUrls(['timeless_relic'], ['Timeless_Relic_icon.png']),
-        accent: 'from-amber-500 to-yellow-700'
-      },
-      'force boots': {
-        wikiSlug: 'Force_Boots',
-        urls: buildIconUrls(['force_boots'], ['Force_Boots_icon.png']),
-        accent: 'from-sky-500 to-blue-700'
-      },
-      'ballista': {
-        wikiSlug: 'Ballista',
-        urls: buildIconUrls(['ballista'], ['Ballista_icon.png']),
-        accent: 'from-emerald-600 to-teal-800'
-      },
-      'elven tunic': {
-        wikiSlug: 'Elven_Tunic',
-        urls: buildIconUrls(['elven_tunic', 'elvish_tunic'], ['Elven_Tunic_icon.png']),
-        accent: 'from-lime-600 to-emerald-800'
-      },
-      "prince's knife": {
-        wikiSlug: "Prince's_Knife",
-        urls: buildIconUrls(['princes_knife', 'prince_knife'], ["Prince's_Knife_icon.png"]),
-        accent: 'from-violet-600 to-fuchsia-800'
-      },
-      'treads of ermacor': {
-        wikiSlug: 'Treads_of_Ermacor',
-        urls: buildIconUrls(['treads_of_ermacor', 'power_treads'], ['Treads_of_Ermacor_icon.png', 'Power_Treads_icon.png']),
-        accent: 'from-orange-600 to-amber-800'
-      },
-      'minotaur horn': {
-        wikiSlug: 'Minotaur_Horn',
-        urls: buildIconUrls(['minotaur_horn'], ['Minotaur_Horn_icon.png']),
-        accent: 'from-red-700 to-stone-800'
-      },
-      "giant's ring": {
-        wikiSlug: "Giant's_Ring",
-        urls: buildIconUrls(['giants_ring', 'giant_ring'], ["Giant's_Ring_icon.png"]),
-        accent: 'from-amber-600 to-stone-700'
-      },
-      'havoc hammer': {
-        wikiSlug: 'Havoc_Hammer',
-        urls: buildIconUrls(['havoc_hammer'], ['Havoc_Hammer_icon.png']),
-        accent: 'from-red-600 to-orange-800'
-      },
-      "paladin's sword": {
-        wikiSlug: "Paladin's_Sword",
-        urls: buildIconUrls(['paladin_sword', 'paladins_sword'], ["Paladin's_Sword_icon.png"]),
-        accent: 'from-yellow-400 to-amber-700'
-      },
-      'penta-edge sword': {
-        wikiSlug: 'Penta-Edged_Sword',
-        urls: buildIconUrls(['penta_edged_sword'], ['Penta-Edged_Sword_icon.png']),
-        accent: 'from-slate-400 to-zinc-700'
-      },
-      'spell prism': {
-        wikiSlug: 'Spell_Prism',
-        urls: buildIconUrls(['spell_prism'], ['Spell_Prism_icon.png']),
-        accent: 'from-indigo-500 to-purple-700'
-      },
-      'telescope': {
-        wikiSlug: 'Telescope',
-        urls: buildIconUrls(['spyglass', 'telescope'], ['Telescope_icon.png']),
-        accent: 'from-teal-500 to-cyan-800'
-      },
-      'book of the dead': {
-        wikiSlug: 'Book_of_the_Dead',
-        urls: buildIconUrls(['demonicon', 'book_of_the_dead'], ['Book_of_the_Dead_icon.png']),
-        accent: 'from-red-800 to-neutral-900'
-      },
-      'vambrace': {
-        wikiSlug: 'Vambrace',
-        urls: buildIconUrls(['vambrace'], ['Vambrace_icon.png']),
-        accent: 'from-amber-500 to-red-800'
-      },
-      'trickster cape': {
-        wikiSlug: 'Trickster_Cape',
-        urls: buildIconUrls(['trickster_cape'], ['Trickster_Cape_icon.png']),
-        accent: 'from-purple-600 to-indigo-900'
-      },
-      'wand of brine': {
-        wikiSlug: 'Wand_of_Brine',
-        urls: buildIconUrls(['wand_of_the_brine', 'wand_of_brine', 'kaya'], ['Wand_of_the_Brine_icon.png', 'Wand_of_Brine_icon.png']),
-        accent: 'from-sky-400 to-cyan-700'
-      },
-      "watcher's gaze": {
-        wikiSlug: "Watcher's_Gaze",
-        urls: buildIconUrls(['watchers_gaze', 'watcher_gaze', 'desolator'], ["Watcher's_Gaze_icon.png"]),
-        accent: 'from-orange-600 to-red-900'
-      },
-      'slippers of the abyss': {
-        wikiSlug: 'Slippers_of_the_Abyss',
-        urls: buildIconUrls(['slippers_of_the_abyss', 'phase_boots'], ['Slippers_of_the_Abyss_icon.png']),
-        accent: 'from-fuchsia-700 to-slate-900'
-      },
-
-      // Components & Shop Items
-      'khanda': {
-        wikiSlug: 'Khanda',
-        urls: buildIconUrls(['khanda'], ['Khanda_icon.png']),
-        accent: 'from-violet-600 to-indigo-900'
-      },
-      'phylactery': {
-        wikiSlug: 'Phylactery',
-        urls: buildIconUrls(['phylactery'], ['Phylactery_icon.png']),
-        accent: 'from-purple-500 to-indigo-800'
-      },
-      'crystalys': {
-        wikiSlug: 'Crystalys',
-        urls: buildIconUrls(['crystalys'], ['Crystalys_icon.png']),
-        accent: 'from-rose-500 to-red-800'
-      },
-      'wind lace': {
-        wikiSlug: 'Wind_Lace',
-        urls: buildIconUrls(['wind_lace'], ['Wind_Lace_icon.png']),
-        accent: 'from-emerald-400 to-teal-700'
-      },
-      'ring of health': {
-        wikiSlug: 'Ring_of_Health',
-        urls: buildIconUrls(['ring_of_health'], ['Ring_of_Health_icon.png']),
-        accent: 'from-red-500 to-rose-800'
-      },
-      'reaver': {
-        wikiSlug: 'Reaver',
-        urls: buildIconUrls(['reaver'], ['Reaver_icon.png']),
-        accent: 'from-red-700 to-stone-900'
-      },
-      'ogre axe': {
-        wikiSlug: 'Ogre_Axe',
-        urls: buildIconUrls(['ogre_axe'], ['Ogre_Axe_icon.png']),
-        accent: 'from-red-600 to-amber-800'
-      },
-      'chasm stone': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['chasm_stone'], ['Chasm_Stone_icon.png']),
-        accent: 'from-violet-600 to-slate-800'
-      },
-      'mithril hammer': {
-        wikiSlug: 'Mithril_Hammer',
-        urls: buildIconUrls(['mithril_hammer'], ['Mithril_Hammer_icon.png']),
-        accent: 'from-slate-400 to-sky-800'
-      },
-      'sacred relic': {
-        wikiSlug: 'Sacred_Relic',
-        urls: buildIconUrls(['sacred_relic'], ['Sacred_Relic_icon.png']),
-        accent: 'from-yellow-400 to-amber-700'
-      },
-      'broad sword': {
-        wikiSlug: 'Broadsword',
-        urls: buildIconUrls(['broadsword'], ['Broadsword_icon.png']),
-        accent: 'from-slate-400 to-zinc-700'
-      },
-      'kaya': {
-        wikiSlug: 'Kaya',
-        urls: buildIconUrls(['kaya'], ['Kaya_icon.png']),
-        accent: 'from-sky-500 to-blue-700'
-      },
-      'sange': {
-        wikiSlug: 'Sange',
-        urls: buildIconUrls(['sange'], ['Sange_icon.png']),
-        accent: 'from-red-600 to-rose-800'
-      },
-      'yasha': {
-        wikiSlug: 'Yasha',
-        urls: buildIconUrls(['yasha'], ['Yasha_icon.png']),
-        accent: 'from-emerald-500 to-green-700'
-      },
-      'recipe': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['recipe'], ['Recipe_icon.png']),
-        accent: 'from-amber-600 to-yellow-800'
-      },
-      'dagon 5': {
-        wikiSlug: 'Dagon',
-        urls: buildIconUrls(['dagon_5', 'dagon'], ['Dagon_5_icon.png']),
-        accent: 'from-rose-600 to-red-900'
-      },
-      "fairy's trinket": {
-        wikiSlug: "Fairy's_Trinket",
-        urls: buildIconUrls(['mysterious_hat', 'fairys_trinket'], ["Fairy's_Trinket_icon.png"]),
-        accent: 'from-pink-500 to-purple-700'
-      },
-      'mystic staff': {
-        wikiSlug: 'Mystic_Staff',
-        urls: buildIconUrls(['mystic_staff'], ['Mystic_Staff_icon.png']),
-        accent: 'from-teal-500 to-emerald-700'
-      },
-      'force staff': {
-        wikiSlug: 'Force_Staff',
-        urls: buildIconUrls(['force_staff'], ['Force_Staff_icon.png']),
-        accent: 'from-sky-500 to-cyan-700'
-      },
-      'brown boots': {
-        wikiSlug: 'Boots_of_Speed',
-        urls: buildIconUrls(['boots'], ['Boots_of_Speed_icon.png']),
-        accent: 'from-amber-700 to-stone-800'
-      },
-      'aether': {
-        wikiSlug: 'Aether_Lens',
-        urls: buildIconUrls(['aether_lens'], ['Aether_Lens_icon.png']),
-        accent: 'from-cyan-500 to-blue-700'
-      },
-      'enchanted quiver': {
-        wikiSlug: 'Enchanted_Quiver',
-        urls: buildIconUrls(['enchanted_quiver'], ['Enchanted_Quiver_icon.png']),
-        accent: 'from-emerald-600 to-teal-800'
-      },
-      'dragon lance': {
-        wikiSlug: 'Dragon_Lance',
-        urls: buildIconUrls(['dragon_lance'], ['Dragon_Lance_icon.png']),
-        accent: 'from-teal-600 to-emerald-800'
-      },
-      'wolf pelt': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['wolf_pelt', 'fur_cloak'], ['Wolf_Pelt_icon.png']),
-        accent: 'from-slate-500 to-zinc-700'
-      },
-      'hyperstone': {
-        wikiSlug: 'Hyperstone',
-        urls: buildIconUrls(['hyperstone'], ['Hyperstone_icon.png']),
-        accent: 'from-amber-500 to-orange-700'
-      },
-      'talisman of evasion': {
-        wikiSlug: 'Talisman_of_Evasion',
-        urls: buildIconUrls(['talisman_of_evasion'], ['Talisman_of_Evasion_icon.png']),
-        accent: 'from-emerald-500 to-green-800'
-      },
-      'mageslayer': {
-        wikiSlug: 'Mage_Slayer',
-        urls: buildIconUrls(['mage_slayer'], ['Mage_Slayer_icon.png']),
-        accent: 'from-purple-600 to-violet-800'
-      },
-      'falcon blade': {
-        wikiSlug: 'Falcon_Blade',
-        urls: buildIconUrls(['falcon_blade'], ['Falcon_Blade_icon.png']),
-        accent: 'from-amber-500 to-red-700'
-      },
-      'treads': {
-        wikiSlug: 'Power_Treads',
-        urls: buildIconUrls(['power_treads'], ['Power_Treads_icon.png']),
-        accent: 'from-amber-600 to-yellow-800'
-      },
-      'vanguard': {
-        wikiSlug: 'Vanguard',
-        urls: buildIconUrls(['vanguard'], ['Vanguard_icon.png']),
-        accent: 'from-red-600 to-stone-800'
-      },
-      'vampire fangs': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['vampire_fangs'], ['Vampire_Fangs_icon.png']),
-        accent: 'from-red-700 to-rose-950'
-      },
-      'broom handle': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['broom_handle'], ['Broom_Handle_icon.png']),
-        accent: 'from-amber-600 to-stone-700'
-      },
-      'quickening charm': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['quickening_charm'], ['Quickening_Charm_icon.png']),
-        accent: 'from-cyan-500 to-indigo-700'
-      },
-      'aether lens': {
-        wikiSlug: 'Aether_Lens',
-        urls: buildIconUrls(['aether_lens'], ['Aether_Lens_icon.png']),
-        accent: 'from-cyan-500 to-blue-700'
-      },
-      'keen optic': {
-        wikiSlug: 'Portal:Items',
-        urls: buildIconUrls(['keen_optic'], ['Keen_Optic_icon.png']),
-        accent: 'from-teal-500 to-cyan-700'
-      },
-      'ultimate orb': {
-        wikiSlug: 'Ultimate_Orb',
-        urls: buildIconUrls(['ultimate_orb'], ['Ultimate_Orb_icon.png']),
-        accent: 'from-sky-400 to-indigo-700'
-      },
-      'necronomicon 3': {
-        wikiSlug: 'Necronomicon',
-        urls: buildIconUrls(['necronomicon_3', 'necronomicon'], ['Necronomicon_3_icon.png']),
-        accent: 'from-red-700 to-purple-900'
-      },
-      'null talisman/wraith band/bracer': {
-        wikiSlug: 'Portal:Items',
-        multiUrls: [
-          buildIconUrls(['null_talisman'], ['Null_Talisman_icon.png']),
-          buildIconUrls(['wraith_band'], ['Wraith_Band_icon.png']),
-          buildIconUrls(['bracer'], ['Bracer_icon.png'])
-        ],
-        urls: buildIconUrls(['null_talisman'], ['Null_Talisman_icon.png']),
-        accent: 'from-fuchsia-600 to-indigo-800'
-      },
-      'solar': {
-        wikiSlug: 'Solar_Crest',
-        urls: buildIconUrls(['solar_crest'], ['Solar_Crest_icon.png']),
-        accent: 'from-yellow-400 to-amber-600'
-      },
-      'glimmer': {
-        wikiSlug: 'Glimmer_Cape',
-        urls: buildIconUrls(['glimmer_cape'], ['Glimmer_Cape_icon.png']),
-        accent: 'from-amber-400 to-purple-700'
-      },
-      'desolator': {
-        wikiSlug: 'Desolator',
-        urls: buildIconUrls(['desolator'], ['Desolator_icon.png']),
-        accent: 'from-red-600 to-orange-900'
-      },
-      'helm of iron will': {
-        wikiSlug: 'Helm_of_Iron_Will',
-        urls: buildIconUrls(['helm_of_iron_will'], ['Helm_of_Iron_Will_icon.png']),
-        accent: 'from-slate-400 to-zinc-700'
-      },
-      'mask': {
-        wikiSlug: 'Morbid_Mask',
-        urls: buildIconUrls(['morbid_mask'], ['Morbid_Mask_icon.png']),
-        accent: 'from-rose-600 to-slate-800'
-      },
-      'phase': {
-        wikiSlug: 'Phase_Boots',
-        urls: buildIconUrls(['phase_boots'], ['Phase_Boots_icon.png']),
-        accent: 'from-red-600 to-amber-700'
+    function initAntiqueTracker() {
+      if (typeof DATA === 'undefined') {
+        const progEl = document.getElementById('at-prog');
+        if (progEl) progEl.textContent = 'Error: data.js not loaded. Make sure data.js is in the same folder as index.html.';
+        return;
       }
-    };
+      const D = DATA;
+      const KEY = 'antiques_owned';
+      const HAVE_KEY = 'antiques_have';
+      const PATH = location.pathname.replace(/[^\/]*$/, '');
 
-    function createFallbackDataUri(name) {
-      const initials = String(name || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="88" height="64" viewBox="0 0 88 64"><rect width="88" height="64" rx="8" fill="#1b2640"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#e5b85c" font-family="Inter,sans-serif" font-size="22" font-weight="700">${initials}</text></svg>`;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
-    function resolveIconInfo(name) {
-      const key = normalizeIconKey(name);
-      const entry = LIQUIPEDIA_ICON_MAP[key];
-      const odUrls = openDotaIconIndex[key] || [];
-      const urls = dedupeUrls([...(entry ? entry.urls : []), ...odUrls]);
-      return {
-        urls,
-        wikiSlug: entry ? entry.wikiSlug : null,
-        fallback: createFallbackDataUri(name)
+      const loadList = (key) => {
+        try { const raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (e) {}
+        const m = document.cookie.split('; ').find(c => c.startsWith(key + '='));
+        try { return m ? decodeURIComponent(m.slice(key.length + 1)).split(',').filter(Boolean).map(x => 'item_' + x) : []; } catch (e) { return []; }
       };
-    }
+      const saveList = (key, set) => {
+        const arr = [...set];
+        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+        try { document.cookie = key + '=' + encodeURIComponent(arr.map(k => k.slice(5)).join(',')) + '; max-age=63072000; path=' + PATH + '; SameSite=Lax'; } catch (e) {}
+      };
 
-    window.handleItemIconError = function(img) {
-      const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
-      const next = Number(img.dataset.idx || '0') + 1;
-      if (next < list.length) {
-        img.dataset.idx = String(next);
-        img.src = list[next];
-      } else {
-        img.onerror = null;
-        img.src = img.dataset.fallback || createFallbackDataUri(img.alt);
+      let sel = '';
+      let owned = new Set(loadList(KEY));
+      const open = new Set();
+      const closedWhileAll = new Set();
+      let hideDone = false, showAll = false, q = '';
+      const have = new Set(loadList(HAVE_KEY));
+      const save = () => saveList(KEY, owned);
+      const saveHave = () => saveList(HAVE_KEY, have);
+
+      const nm = k => D.items[k]?.name || k;
+      const img = (k, c = '') => D.items[k]?.icon ? `<img src="img/${k}.png" alt="" ${c}>` : '';
+
+      function comps(k, acc = new Set()) {
+        for (const alt of D.items[k].alts) for (const c of alt) { if (D.items[c].antique) acc.add(c); comps(c, acc); }
+        return acc;
       }
-    };
 
-    function renderItemIconHTML(name, sizeClass = 'w-11 h-8') {
-      if (!showIcons || name === '?') return '';
-      const info = resolveIconInfo(name);
-      const src = info.urls[0] || info.fallback;
-      return `<img src="${src}" data-fallbacks="${info.urls.join('|')}" data-idx="0" data-fallback="${info.fallback}" onerror="handleItemIconError(this)" alt="${escapeHTML(name)}" loading="lazy" class="${sizeClass} rounded object-cover border border-mom-border shrink-0 bg-mom-bg" />`;
-    }
-
-    const CRAFTED_STORAGE_KEY = 'dota2_midway_companion_crafted_v2';
-    const ICON_PREF_KEY = 'dota2_midway_icons_enabled_v1';
-
-    let items = [];
-    let currentFilter = 'all';
-    let searchQuery = '';
-    let showIcons = localStorage.getItem(ICON_PREF_KEY) !== 'false';
-
-    const itemsGrid = document.getElementById('items-grid');
-    const emptyState = document.getElementById('empty-state');
-    const searchInput = document.getElementById('search-input');
-    const clearSearchBtn = document.getElementById('clear-search-btn');
-    const progressCountEl = document.getElementById('progress-count');
-    const progressPercentEl = document.getElementById('progress-percent');
-    const progressBarEl = document.getElementById('progress-bar');
-    const resetModal = document.getElementById('reset-modal');
-    const galleryModal = document.getElementById('gallery-modal');
-
-    function loadState() {
-      let craftedSet = new Set();
-      try {
-        const saved = localStorage.getItem(CRAFTED_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) craftedSet = new Set(parsed);
-        } else {
-          const legacy = localStorage.getItem('dota2_midway_companion_checklist_v1');
-          if (legacy) {
-            const old = JSON.parse(legacy);
-            if (Array.isArray(old)) old.forEach(i => { if (i && i.id && i.crafted) craftedSet.add(i.id); });
+      const usable = {}, buyers = {};
+      D.checklist.forEach(a => { buyers[a] = { direct: new Set(), via: {} }; });
+      for (const [h, list] of Object.entries(D.pool)) {
+        usable[h] = new Set();
+        for (const a of list) {
+          if (buyers[a]) { usable[h].add(a); buyers[a].direct.add(h); }
+          for (const c of comps(a)) {
+            if (!buyers[c]) continue;
+            usable[h].add(c);
+            if (c !== a) (buyers[c].via[h] ??= new Set()).add(a);
           }
         }
-      } catch (_) {}
-      items = DEFAULT_ITEMS.map(item => ({ ...item, components: [...item.components], crafted: craftedSet.has(item.id) }));
-    }
-
-    function saveState() {
-      try { localStorage.setItem(CRAFTED_STORAGE_KEY, JSON.stringify(items.filter(i => i.crafted).map(i => i.id))); } catch (_) {}
-    }
-
-    function syncIconToggleButton() {
-      document.getElementById('toggle-icons-btn').setAttribute('aria-pressed', String(showIcons));
-      document.getElementById('toggle-icons-label').textContent = showIcons ? 'Icons: On' : 'Icons: Off';
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2400);
-    }
-
-    function escapeHTML(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-    }
-
-    function updateStats() {
-      const total = items.length;
-      const crafted = items.filter(i => i.crafted).length;
-      const pct = total ? Math.round((crafted / total) * 100) : 0;
-      progressCountEl.textContent = `${crafted} / ${total}`;
-      progressPercentEl.textContent = `(${pct}%)`;
-      progressBarEl.style.width = `${pct}%`;
-      document.getElementById('badge-all').textContent = `(${total})`;
-      document.getElementById('badge-uncrafted').textContent = `(${total - crafted})`;
-      document.getElementById('badge-crafted').textContent = `(${crafted})`;
-    }
-
-    function getFilteredItems() {
-      const q = searchQuery.trim().toLowerCase();
-      return items.filter(item => {
-        if (currentFilter === 'crafted' && !item.crafted) return false;
-        if (currentFilter === 'uncrafted' && item.crafted) return false;
-        if (q && ![item.name, ...(item.components || []), item.note || ''].join(' ').toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
-
-    function render() {
-      updateStats();
-      const filtered = getFilteredItems();
-      if (filtered.length === 0) {
-        itemsGrid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
       }
-      emptyState.classList.add('hidden');
 
-      itemsGrid.innerHTML = filtered.map(item => {
-        const compPills = (item.components || []).map(comp => `
-          <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs border bg-mom-bg/85 border-mom-border text-slate-200 font-medium">
-            ${renderItemIconHTML(comp, 'w-6 h-4')}<span>${escapeHTML(comp)}</span>
-          </span>`).join('<span class="text-slate-500 text-xs font-bold select-none">+</span>');
+      function remaining(k) {
+        if (have.has(k)) return 0;
+        const it = D.items[k];
+        if (!it.alts.length) return it.cost;
+        return Math.min(...it.alts.map(al => al.reduce((n, c) => n + remaining(c), 0))) + it.rcost;
+      }
+      const progress = t => Math.max(0, Math.min(1, 1 - remaining(t) / (D.items[t].cost || 1)));
 
-        const recipeRow = compPills ? `
-          <div class="mt-3 flex flex-wrap items-center gap-1.5">
-            ${compPills}
-            <span class="text-mom-gold/80 font-bold text-xs mx-0.5 select-none">=</span>
-            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-mom-gold/10 border border-mom-gold/30 text-xs font-semibold ${item.crafted ? 'text-mom-goldLight line-through opacity-80' : 'text-mom-goldLight'}">
-              ${renderItemIconHTML(item.name, 'w-6 h-4')}<span>${escapeHTML(item.name)}</span>
-            </span>
-          </div>` : '';
+      function walk(k, root = true, acc = { basic: new Set(), complex: new Set() }) {
+        const it = D.items[k];
+        if (!root) {
+          (it.alts.length ? acc.complex : acc.basic).add(k);
+          if (have.has(k)) return acc;
+        }
+        for (const alt of it.alts) for (const c of alt) walk(c, false, acc);
+        return acc;
+      }
 
-        const noteHtml = item.note ? `
-          <div class="mt-2.5 inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200/90 text-xs leading-relaxed">
-            <i class="fa-solid fa-circle-info text-amber-400 text-[11px] mt-0.5 shrink-0"></i><span>${escapeHTML(item.note)}</span>
-          </div>` : '';
+      const ticons = s => [...s].map(t => `<img src="img/${t}.png" class="at-mini" title="${nm(t)} · ${remaining(t)}g to go">`).join('');
 
-        return `
-          <article onclick="toggleCrafted('${item.id}')"
-                   class="group rounded-xl border border-mom-border bg-mom-surface hover:bg-mom-card/90 hover:border-mom-gold/40 p-4 transition-all cursor-pointer select-none ${item.crafted ? 'crafted-card' : ''}">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <button type="button" role="checkbox" aria-checked="${item.crafted}"
-                        aria-label="Mark ${escapeHTML(item.name)} as ${item.crafted ? 'uncrafted' : 'crafted'}"
-                        onclick="event.stopPropagation(); toggleCrafted('${item.id}')"
-                        class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all ${item.crafted ? 'bg-mom-gold border-mom-gold text-mom-bg' : 'bg-mom-bg border-mom-border group-hover:border-mom-gold/60 text-transparent'}">
-                  <i class="fa-solid fa-check text-xs"></i>
-                </button>
-                ${renderItemIconHTML(item.name, 'w-11 h-8')}
-                <h3 class="text-sm font-semibold truncate ${item.crafted ? 'text-mom-goldLight line-through decoration-mom-gold/60' : 'text-white'}">${escapeHTML(item.name)}</h3>
-              </div>
-              ${item.crafted ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-mom-gold/15 text-mom-goldLight border border-mom-gold/30 shrink-0">Crafted</span>' : ''}
-            </div>
-            ${recipeRow}
-            ${noteHtml}
-          </article>`;
-      }).join('');
-    }
+      function compRow(l, s) {
+        const h = have.has(l), it = D.items[l];
+        return `<div class="at-comp ${h ? 'have' : ''}" data-have="${l}" title="Click to mark as ${h ? 'not owned' : 'owned'}">${img(l)}<div><b class="${it.antique ? 'at-a' : ''}">${nm(l)}</b> <span class="at-cost">${it.cost}g${h ? ' · ✓ have' : ''}</span>${it.alts.length ? `<div class="at-cost">from ${it.alts.map(al => al.map(nm).join(' + ')).join(' / ')}</div>` : ''}<div class="at-mini-row">${ticons(s)}</div></div></div>`;
+      }
 
-    window.toggleCrafted = function(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      item.crafted = !item.crafted;
-      saveState();
-      render();
-    };
+      const rootEl = document.getElementById('antique-tracker-root');
+      const hsel = document.getElementById('at-hsel');
+      const qInput = document.getElementById('at-q');
+      const hideBtn = document.getElementById('at-hide');
+      const allBtn = document.getElementById('at-all');
+      const expBtn = document.getElementById('at-exp');
+      const impBtn = document.getElementById('at-imp');
+      const rstBtn = document.getElementById('at-rst');
+      const rsthBtn = document.getElementById('at-rsth');
 
-    function renderGalleryGrid() {
-      const q = (document.getElementById('gallery-search-input').value || '').trim().toLowerCase();
-      const names = new Set();
-      items.forEach(i => { names.add(i.name); (i.components || []).forEach(c => { if (c) names.add(c); }); });
-      const list = Array.from(names).sort().filter(n => !q || n.toLowerCase().includes(q));
-      document.getElementById('gallery-grid').innerHTML = list.map(name => {
-        const info = resolveIconInfo(name);
-        const src = info.urls[0] || info.fallback;
-        return `
-          <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-mom-bg border border-mom-border">
-            <img src="${src}" data-fallbacks="${info.urls.join('|')}" data-idx="0" data-fallback="${info.fallback}" onerror="handleItemIconError(this)" alt="${escapeHTML(name)}" class="w-11 h-8 rounded object-cover border border-mom-border shrink-0" />
-            <span class="text-xs font-medium text-slate-200 truncate">${escapeHTML(name)}</span>
-          </div>`;
-      }).join('');
-    }
-
-    searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      render();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = ''; searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      render();
-    });
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          const active = b.dataset.filter === currentFilter;
-          b.classList.toggle('bg-mom-accent/20', active);
-          b.classList.toggle('border-mom-accent', active);
-          b.classList.toggle('text-blue-200', active);
-          b.classList.toggle('bg-mom-bg/60', !active);
-          b.classList.toggle('border-mom-border', !active);
-          b.classList.toggle('text-slate-300', !active);
+      function heroPanel(rem) {
+        const P = document.getElementById('at-panel');
+        if (!sel) { P.innerHTML = ''; return; }
+        const targets = rem.filter(a => usable[sel].has(a)).sort((a, b) => remaining(a) - remaining(b));
+        const B = {}, C = {};
+        targets.forEach(t => {
+          const w = walk(t);
+          w.basic.forEach(l => (B[l] ??= new Set()).add(t));
+          w.complex.forEach(l => (C[l] ??= new Set()).add(t));
         });
-        render();
-      });
-    });
-
-    document.getElementById('reset-filters-btn').addEventListener('click', () => {
-      searchInput.value = ''; searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      document.querySelector('[data-filter="all"]').click();
-    });
-
-    document.getElementById('toggle-icons-btn').addEventListener('click', () => {
-      showIcons = !showIcons;
-      try { localStorage.setItem(ICON_PREF_KEY, String(showIcons)); } catch (_) {}
-      syncIconToggleButton();
-      render();
-    });
-
-    const toggleModal = (el, open) => {
-      el.classList.toggle('hidden', !open);
-      el.classList.toggle('flex', open);
-    };
-
-    document.getElementById('open-reset-modal-btn').addEventListener('click', () => toggleModal(resetModal, true));
-    document.getElementById('cancel-reset-modal').addEventListener('click', () => toggleModal(resetModal, false));
-    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-      items.forEach(i => i.crafted = false);
-      saveState();
-      render();
-      toggleModal(resetModal, false);
-      showToast('Progress reset to 0');
-    });
-
-    document.getElementById('open-gallery-modal-btn').addEventListener('click', () => { renderGalleryGrid(); toggleModal(galleryModal, true); });
-    document.getElementById('close-gallery-modal').addEventListener('click', () => toggleModal(galleryModal, false));
-    document.getElementById('gallery-search-input').addEventListener('input', renderGalleryGrid);
-
-    document.getElementById('export-json-btn').addEventListener('click', () => {
-      const lines = items.map(i => `${i.crafted ? '[x]' : '[ ]'} ${i.name}${i.components.length ? ' = ' + i.components.join(' + ') : ''}`);
-      navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Checklist copied to clipboard'));
-    });
-
-    document.addEventListener('keydown', e => {
-      const open = !lbModal.classList.contains('hidden');
-      if (e.key === 'Escape') {
-        if (open) closeLightbox();
-        else [resetModal, galleryModal].forEach(m => toggleModal(m, false));
-        return;
+        const score = s => [...s].reduce((n, t) => n + 1 + progress(t), 0);
+        const ord = o => Object.entries(o).sort((a, b) => (have.has(a[0]) - have.has(b[0])) || (score(b[1]) - score(a[1])) || nm(a[0]).localeCompare(nm(b[0])));
+        const rows = ord(B), crow = ord(C);
+        P.innerHTML = `<div class="at-panel"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${D.heroes[sel].name}</b><span class="at-cost">${targets.length} remaining antiques reachable · click a component you own</span><span class="at-sp"></span><button id="at-clr" type="button">Clear hero</button></div>
+          <h3>Priority antiques (closest first)</h3><div class="at-mini-row">${targets.map(t => `<span class="at-pri" title="${nm(t)} · ${remaining(t)}g to go">${img(t)}<small>${remaining(t)}g</small></span>`).join('')}</div>
+          <h3>Basic components to buy</h3><div class="at-comps">${rows.map(([l, s]) => compRow(l, s)).join('') || '<div class="at-cost">Nothing left.</div>'}</div>
+          <h3>Complex components to buy (what the basics build into)</h3><div class="at-comps">${crow.map(([l, s]) => compRow(l, s)).join('') || '<div class="at-cost">None.</div>'}</div></div>`;
+        document.getElementById('at-clr').onclick = () => { sel = ''; hsel.value = ''; renderTracker(); };
       }
-      if (!open) return;
-      if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
-      else if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
-      else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomLightboxTo(lbScale * 1.25, null, null, true); }
-      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomLightboxTo(lbScale / 1.25, null, null, true); }
-      else if (e.key === '0') { e.preventDefault(); resetLightboxView(true); }
-      else if (e.key === '1') { e.preventDefault(); zoomLightboxActualSize(); }
-      else if (e.key === 'r' || e.key === 'R') { lbRotation = (lbRotation + 90) % 360; applyLightboxTransform(true); }
-    });
+
+      function toggleHave(l) { have.has(l) ? have.delete(l) : have.add(l); saveHave(); renderTracker(); }
+      rootEl.addEventListener('click', e => { const c = e.target.closest('[data-have]'); if (c) toggleHave(c.dataset.have); });
+
+      function chip(h, extra = '') {
+        return `<span class="at-chip" title="${D.heroes[h].name}">${D.heroes[h].icon ? `<img src="img/hero_${h}.png">` : ''}${D.heroes[h].name}${extra}</span>`;
+      }
+
+      function tree(k, depth = 0) {
+        const it = D.items[k];
+        if (!it.alts.length) return '';
+        return it.alts.map((alt, i) => `${it.alts.length > 1 ? `<div class="at-or">${i ? 'or option ' + (i + 1) : 'Option 1'}</div>` : ''}<ul class="at-tree ${depth ? '' : 'root'}">${alt.map(c => {
+          const ci = D.items[c];
+          return `<li><div class="at-node ${have.has(c) || (ci.antique && owned.has(c)) ? 'ok' : ''}" data-have="${c}" style="cursor:pointer" title="Click to mark as owned">${img(c)}<span class="${ci.antique ? 'at-a' : ''}">${ci.name}</span><span class="at-cost">${ci.cost || ''}${ci.rcost && ci.alts.length ? ` · recipe ${ci.rcost}` : ''}</span>${ci.antique ? '<span class="at-tag">antique</span>' : ''}</div>${tree(c, depth + 1)}</li>`;
+        }).join('')}${it.rcost ? `<li><div class="at-node"><span class="at-cost">+ recipe scroll ${it.rcost}g</span></div></li>` : ''}</ul>`).join('');
+      }
+
+      function renderTracker() {
+        const rem = D.checklist.filter(a => !owned.has(a));
+        const T = D.target || D.checklist.length;
+        const need = Math.max(0, T - owned.size);
+        document.getElementById('at-prog').textContent = `${owned.size} / ${T} antiques purchased · ${need} more needed (the achievement counts any ${T} of these ${D.checklist.length})`;
+
+        const rank = Object.keys(usable).map(h => {
+          const list = rem.filter(a => usable[h].has(a));
+          return { h, list, direct: rem.filter(a => D.pool[h].includes(a)).length, sc: list.reduce((n, a) => n + 1 + progress(a), 0) };
+        }).sort((a, b) => b.sc - a.sc || b.list.length - a.list.length || b.direct - a.direct || D.heroes[a.h].name.localeCompare(D.heroes[b.h].name));
+
+        document.getElementById('at-rec').innerHTML = (!rem.length || !need)
+          ? '<div class="at-hero"><div class="n">Achievement complete 🎉</div></div>'
+          : rank.slice(0, 4).map((r, i) => `<div class="at-hero ${r.h === sel ? 'sel' : ''}" data-h="${r.h}">${D.heroes[r.h].icon ? `<img class="hp" src="img/hero_${r.h}.png">` : ''}<div><div class="n">${i ? '' : '★ '}${D.heroes[r.h].name}</div><div><span class="c">${r.list.length}</span> of ${rem.length} remaining antiques usable <span class="at-cost">(${r.direct} buyable directly)</span></div><div class="ic">${r.list.map(a => img(a, `title="${nm(a)}"`)).join('')}</div></div></div>`).join('');
+
+        rootEl.querySelectorAll('.at-hero[data-h]').forEach(e => { e.onclick = () => { sel = e.dataset.h; hsel.value = sel; renderTracker(); }; });
+        heroPanel(rem);
+
+        const L = document.getElementById('at-list');
+        const ql = q.toLowerCase();
+        let arr = D.checklist.filter(a => !(hideDone && owned.has(a)));
+        if (ql) arr = arr.filter(a => nm(a).toLowerCase().includes(ql) || [...buyers[a].direct, ...Object.keys(buyers[a].via)].some(h => D.heroes[h].name.toLowerCase().includes(ql)));
+        arr.sort((a, b) => (owned.has(a) - owned.has(b)) || (have.size ? remaining(a) - remaining(b) : D.items[b].cost - D.items[a].cost));
+
+        L.innerHTML = arr.map(a => {
+          const b = buyers[a], it = D.items[a];
+          const isOpen = (showAll && !closedWhileAll.has(a)) || open.has(a);
+          const viaList = Object.entries(b.via).sort((x, y) => D.heroes[x[0]].name.localeCompare(D.heroes[y[0]].name));
+          const usedIn = [...new Set(viaList.flatMap(([, s]) => [...s]))];
+          return `<div class="at-card ${owned.has(a) ? 'done' : ''} ${isOpen ? 'open' : ''}" data-a="${a}"><div class="at-head">${img(a)}<div><div class="nm">${it.name}</div><div class="meta">${it.cost}g · ${have.size ? `${remaining(a)}g to go · ` : ''}${b.direct.size} heroes direct${viaList.length ? ` · ${viaList.length} via upgrade` : ''}</div></div><div class="at-sp"></div><input type="checkbox" ${owned.has(a) ? 'checked' : ''} title="Purchased"></div>
+            <div class="at-body"><h3>Recipe</h3>${it.alts.length ? tree(a) : '<div class="at-cost">No recipe (bought as is)</div>'}
+            ${b.direct.size ? `<h3>Heroes that can buy it (${b.direct.size})</h3><div class="at-chips">${[...b.direct].sort().map(h => chip(h)).join('')}</div>` : ''}
+            ${viaList.length ? `<h3>Also usable as a component · heroes that can buy ${usedIn.map(nm).join(', ')} (${viaList.length})</h3><div class="at-chips">${viaList.map(([h, s]) => chip(h, ` <small>→ ${[...s].map(nm).join(', ')}</small>`)).join('')}</div>` : ''}</div></div>`;
+        }).join('');
+
+        L.querySelectorAll('.at-card').forEach(c => {
+          const a = c.dataset.a;
+          c.querySelector('.at-head').onclick = e => {
+            if (e.target.type === 'checkbox') return;
+            if (showAll) closedWhileAll.has(a) ? closedWhileAll.delete(a) : closedWhileAll.add(a);
+            else open.has(a) ? open.delete(a) : open.add(a);
+            c.classList.toggle('open');
+          };
+          c.querySelector('input').onchange = e => {
+            if (e.target.checked) { owned.add(a); open.delete(a); closedWhileAll.add(a); }
+            else owned.delete(a);
+            save();
+            renderTracker();
+          };
+        });
+      }
+
+      qInput.oninput = e => { q = e.target.value; renderTracker(); };
+      hideBtn.onclick = () => { hideDone = !hideDone; hideBtn.textContent = hideDone ? 'Show purchased' : 'Hide purchased'; renderTracker(); };
+      allBtn.onclick = () => { showAll = !showAll; closedWhileAll.clear(); allBtn.textContent = showAll ? 'Collapse all' : 'Expand all'; renderTracker(); };
+      expBtn.onclick = () => {
+        const b = new Blob([JSON.stringify([...owned])], { type: 'application/json' });
+        const u = document.createElement('a');
+        u.href = URL.createObjectURL(b);
+        u.download = 'antiques_owned.json';
+        u.click();
+      };
+      impBtn.onclick = () => {
+        const i = document.createElement('input');
+        i.type = 'file';
+        i.onchange = async () => { owned = new Set(JSON.parse(await i.files[0].text())); save(); renderTracker(); };
+        i.click();
+      };
+      rsthBtn.onclick = () => { have.clear(); saveHave(); renderTracker(); };
+      rstBtn.onclick = () => { if (confirm('Clear all purchased antiques?')) { owned.clear(); save(); renderTracker(); } };
+
+      Object.keys(D.heroes).sort((a, b) => D.heroes[a].name.localeCompare(D.heroes[b].name)).forEach(h => hsel.add(new Option(D.heroes[h].name, h)));
+      hsel.onchange = () => { sel = hsel.value; renderTracker(); };
+      renderTracker();
+    }
 
     // =========================================================================
     // 6. INIT
     // =========================================================================
-    loadState();
-    syncIconToggleButton();
     syncRefExpand();
     switchTab('heroes');
     renderRankCharts();
     renderHeroesGrid();
     renderInlineHeroSheet();
     renderStages();
-    render();
-    loadOpenDotaConstants();
+    initAntiqueTracker();
     loadOpenDotaHeroes();
   </script>
 </body>
