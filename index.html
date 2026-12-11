@@ -437,7 +437,7 @@
         <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors"><i class="fa-solid fa-arrow-left text-base"></i></span>
       </button>
       <div id="lightbox-viewport" class="w-full h-full flex items-center justify-center overflow-hidden touch-none cursor-zoom-in">
-        <img id="lightbox-img" src="" alt="" draggable="false" class="max-w-[92vw] max-h-[78vh] object-contain rounded-lg shadow-2xl will-change-transform select-none" style="transform-origin:center center;" />
+        <img id="lightbox-img" src="" alt="" draggable="false" class="max-w-none max-h-none rounded-lg shadow-2xl select-none" style="transform-origin:center center;" />
       </div>
       <button id="lightbox-next" type="button" title="Next (Right Arrow)" class="absolute right-0 top-0 bottom-0 w-14 sm:w-20 z-20 flex items-center justify-end pr-3 sm:pr-5 text-white/60 hover:text-white group transition-colors focus:outline-none">
         <span class="w-10 h-10 rounded-full bg-black/50 group-hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors"><i class="fa-solid fa-arrow-right text-base"></i></span>
@@ -628,9 +628,29 @@
     let lbPinchDist = 0, lbPinchStartScale = 1;
     const LB_MIN_SCALE = 0.5, LB_MAX_SCALE = 8;
 
+    let lbFitWidth = 0, lbFitHeight = 0;
+
+    function updateLightboxFitSize() {
+      if (!lbImg.naturalWidth || !lbImg.naturalHeight) return;
+      const maxW = window.innerWidth * 0.92;
+      const maxH = window.innerHeight * 0.78;
+      const ratio = Math.min(maxW / lbImg.naturalWidth, maxH / lbImg.naturalHeight, 1);
+      lbFitWidth = lbImg.naturalWidth * ratio;
+      lbFitHeight = lbImg.naturalHeight * ratio;
+      applyLightboxTransform(false);
+    }
+    lbImg.addEventListener('load', updateLightboxFitSize);
+    window.addEventListener('resize', () => {
+      if (!lbModal.classList.contains('hidden')) updateLightboxFitSize();
+    });
+
     function applyLightboxTransform(animate = false) {
-      lbImg.style.transition = animate ? 'transform 0.18s ease-out' : 'none';
-      lbImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale}) rotate(${lbRotation}deg)`;
+      lbImg.style.transition = animate ? 'width 0.18s ease-out, height 0.18s ease-out, transform 0.18s ease-out' : 'none';
+      if (lbFitWidth && lbFitHeight) {
+        lbImg.style.width = `${lbFitWidth * lbScale}px`;
+        lbImg.style.height = `${lbFitHeight * lbScale}px`;
+      }
+      lbImg.style.transform = `translate(${lbX}px, ${lbY}px) rotate(${lbRotation}deg)`;
       lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`;
       lbViewport.style.cursor = lbScale > 1.01 ? (lbDragging ? 'grabbing' : 'grab') : 'zoom-in';
     }
@@ -654,9 +674,9 @@
       applyLightboxTransform(animate);
     }
     function zoomLightboxActualSize() {
-      if (!lbImg.naturalWidth || !lbImg.clientWidth) return;
+      if (!lbImg.naturalWidth || !lbFitWidth) return;
       lbX = 0; lbY = 0;
-      lbScale = Math.min(LB_MAX_SCALE, Math.max(1, lbImg.naturalWidth / lbImg.clientWidth));
+      lbScale = Math.min(LB_MAX_SCALE, Math.max(1, lbImg.naturalWidth / lbFitWidth));
       applyLightboxTransform(true);
     }
     function openLightbox(items, index = 0) {
